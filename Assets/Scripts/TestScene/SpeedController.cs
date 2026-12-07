@@ -79,6 +79,12 @@ namespace CricketGame
         
         void Update()
         {
+            if (externalMeter)
+            {
+                UpdateExternalMeter();
+                return;
+            }
+
             // Check for user interaction first (must check every frame)
             CheckUserInteraction();
             
@@ -524,6 +530,7 @@ namespace CricketGame
         /// </summary>
         public void ActivateUI(bool activate)
         {
+            ApplyLegacyVisibility();
             if (speedPanelRoot != null)
             {
                 speedPanelRoot.SetActive(activate);
@@ -549,6 +556,16 @@ namespace CricketGame
             }
 
 			CacheUIReferences();
+        }
+
+        /// <summary>
+        /// Lock in the speed currently shown on the meter (keyboard / button alternative to tapping the meter)
+        /// </summary>
+        public void ConfirmSpeed()
+        {
+            enableAutoMovement = false;
+            isUserInteracting = false;
+            speedConfirmed = true;
         }
 
         /// <summary>
@@ -608,6 +625,76 @@ namespace CricketGame
 			{
 				speedConfirmed = false;
 			}
+        }
+
+        // =====================================================================
+        // External pace meter (BowlingHUD draws the meter; this keeps the data)
+        // =====================================================================
+        private bool externalMeter;
+        private float rangeMin = 12f, rangeMax = 15f;
+        private float preciseSpeed = 12f;
+        private float meterValue;
+        [Header("External Meter")]
+        [SerializeField, Tooltip("Full sweeps (bottom to top) per second of the pace needle")] private float meterSweepsPerSecond = 0.6f;
+
+        /// <summary>0..1 position of the pace needle.</summary>
+        public float MeterValue => meterValue;
+        public float RangeMin => rangeMin;
+        public float RangeMax => rangeMax;
+        public float KmhMultiplier => speedMultiplier;
+        public bool UsesExternalMeter => externalMeter;
+
+        /// <summary>Speed with decimals (scene units / s). Falls back to the integer slider speed.</summary>
+        public float GetPreciseSpeed()
+        {
+            return externalMeter ? preciseSpeed : currentSpeed;
+        }
+
+        /// <summary>
+        /// Hand the meter over to the HUD and set the pace range for the current bowler
+        /// (e.g. 12.6-15.2 for a quick, 7.2-9.6 for a spinner). The old slider UI is hidden but kept alive.
+        /// </summary>
+        public void UseExternalMeter(float min, float max)
+        {
+            externalMeter = true;
+            rangeMin = Mathf.Min(min, max);
+            rangeMax = Mathf.Max(min, max);
+            if (!speedConfirmed)
+            {
+                preciseSpeed = Mathf.Lerp(rangeMin, rangeMax, meterValue);
+            }
+            else
+            {
+                preciseSpeed = Mathf.Clamp(preciseSpeed, rangeMin, rangeMax);
+            }
+            currentSpeed = Mathf.RoundToInt(preciseSpeed);
+            ApplyLegacyVisibility();
+        }
+
+        private void UpdateExternalMeter()
+        {
+            ApplyLegacyVisibility();
+            if (speedConfirmed) return;
+            autoTime += Time.deltaTime * meterSweepsPerSecond;
+            float pp = Mathf.PingPong(autoTime, 1f);
+            meterValue = 0.5f - 0.5f * Mathf.Cos(pp * Mathf.PI); // eases at both ends
+            preciseSpeed = Mathf.Lerp(rangeMin, rangeMax, meterValue);
+            currentSpeed = Mathf.RoundToInt(preciseSpeed);
+        }
+
+        private CanvasGroup legacyGroup;
+        private void ApplyLegacyVisibility()
+        {
+            if (!externalMeter) return;
+            GameObject root = speedPanelRoot != null ? speedPanelRoot : (transform.parent != null ? transform.parent.gameObject : gameObject);
+            if (legacyGroup == null)
+            {
+                legacyGroup = root.GetComponent<CanvasGroup>();
+                if (legacyGroup == null) legacyGroup = root.AddComponent<CanvasGroup>();
+            }
+            legacyGroup.alpha = 0f;
+            legacyGroup.blocksRaycasts = false;
+            legacyGroup.interactable = false;
         }
     }
 }

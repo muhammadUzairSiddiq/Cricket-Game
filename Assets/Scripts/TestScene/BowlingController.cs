@@ -14,6 +14,7 @@ namespace CricketGame
     {
         [Header("Test Setup")]
         [SerializeField] private GameObject ball;
+        public GameObject BallPrefab => ball;
         [SerializeField] private Transform target;
         [SerializeField] private Transform ballSpawnPoint;
         [Tooltip("Umpire-side wicket (bowler end) reference for length calculation")]
@@ -134,7 +135,7 @@ namespace CricketGame
         public void InstantiateSelectedBowler()
         {
             // CRITICAL FIX: Destroy ALL existing bowlers in the scene (both runtime and editor-created)
-            PlayerAnimationController[] allBowlers = FindObjectsOfType<PlayerAnimationController>();
+            PlayerAnimationController[] allBowlers = FindObjectsByType<PlayerAnimationController>(FindObjectsSortMode.None);
             
             foreach (PlayerAnimationController bowler in allBowlers)
             {
@@ -235,7 +236,7 @@ namespace CricketGame
         private void NotifyBowlerReady()
         {
             // Find GameplayInputHandler and refresh its references
-            GameplayInputHandler inputHandler = FindObjectOfType<GameplayInputHandler>();
+            GameplayInputHandler inputHandler = FindFirstObjectByType<GameplayInputHandler>();
             if (inputHandler != null)
             {
                 inputHandler.RefreshComponentReferences();
@@ -280,7 +281,7 @@ namespace CricketGame
         /// </summary>
         private void RefreshPlayerAnimationControllerCache()
         {
-            PlayerAnimationController[] allBowlers = FindObjectsOfType<PlayerAnimationController>();
+            PlayerAnimationController[] allBowlers = FindObjectsByType<PlayerAnimationController>(FindObjectsSortMode.None);
             foreach (PlayerAnimationController bowler in allBowlers)
             {
                 if (bowler != null && bowler.gameObject.activeInHierarchy && bowler.enabled)
@@ -318,7 +319,7 @@ namespace CricketGame
             HandleInput();
             
             // Update smooth movement if enabled
-            if (useSmoothMovement && ball != null)
+            if (useSmoothMovement && currentBallInstance != null)
             {
                 UpdateSmoothMovement();
             }
@@ -367,13 +368,13 @@ namespace CricketGame
         /// </summary>
         void UpdateSmoothMovement()
         {
-            if (ball == null) return;
+            if (currentBallInstance == null) return;
             
             float deltaTime = Time.deltaTime;
             float currentTime = Time.time;
             
             // Calculate actual velocity from position change
-            Vector3 currentPosition = ball.transform.position;
+            Vector3 currentPosition = currentBallInstance.transform.position;
             Vector3 actualVelocity = (currentPosition - previousPosition) / deltaTime;
             
             // Smooth the velocity using exponential smoothing
@@ -1019,9 +1020,10 @@ namespace CricketGame
             {
                 ballRigidbody.isKinematic = false; // Re-enable physics for bowling
             }
-            
+
             ballIsBowled = true;
-            
+            BowlerEvents.NotifyBallReleased(currentBallInstance);
+
             // Start bowling process
             StartCoroutine(BowlAndDestroy());
         }
@@ -1164,6 +1166,7 @@ namespace CricketGame
             
             // Reset delivery system for new ball
             ResetDeliverySystem();
+            styledBounce = false;
             
             // Calculate trajectory to target
             Vector3 targetPosition = target.position;
@@ -1233,7 +1236,7 @@ namespace CricketGame
             float ballSpeed;
             if (speedController != null)
             {
-                ballSpeed = speedController.GetCurrentSpeed();
+                ballSpeed = speedController.GetPreciseSpeed();
             }
             else
             {
@@ -1548,8 +1551,26 @@ namespace CricketGame
 
                 if (path != null)
                 {
+                    // Style-aware ballistic flight (pace: flat and fast, spin: loop, dip and drift)
+                    Vector3 styledEntry = Vector3.zero;
+                    bool styled = DeliveryPhysics.Enabled && path.Length >= 2;
+                    if (styled)
+                    {
+                        DeliveryType del = deliverySystem.GetCurrentDeliveryType();
+                        lastDeliveryStyle = DeliveryPhysics.CurrentStyle(del);
+                        float turn = GetSpinTurnStrength(del);
+                        path = DeliveryPhysics.ShapeFlight(path, lastDeliveryStyle, ballSpeed, -Mathf.Sign(turn) * (turn != 0f ? 1f : 0f),
+                            out styledEntry, out float flightTime);
+                        addedArc = 0f;
+                        timeToReach = flightTime;
+                        styledBounce = true;
+                        if (DeliveryPhysics.LogDeliveries)
+                            Debug.Log($"[DELIVERY] release={startPosition} target={targetPosition} speed={ballSpeed:F2} T={flightTime:F2} entry={styledEntry} style={lastDeliveryStyle} turn={turn}");
+                        if (ballSpeedBoost != null) ballSpeedBoost.SetBoostEnabled(false); // the pitch decides post-bounce pace now
+                    }
+
                     // 🎯 PATH VERIFICATION: Show path details
-                    
+
                     // Ensure physics won't fight the scripted motion
                     Rigidbody rbFollow = currentBallInstance.GetComponent<Rigidbody>();
                     if (rbFollow != null)
@@ -1593,6 +1614,7 @@ namespace CricketGame
                     }
 
                     var follower = currentBallInstance.AddComponent<PathFollower>();
+                    follower.SetHorizontalTiming(styled);
                     follower.Initialize(path, effectiveSpeed, addedArc, () =>
                     {
                         hasLanded = true;
@@ -1601,11 +1623,20 @@ namespace CricketGame
                         {
                             rbFollow.isKinematic = false;
                             rbFollow.useGravity = true;
-                            // Resume motion along the last path direction
-                            float resumeSpeed = Mathf.Max(10f, ballSpeed * 1.0f);
-                            // Ensure a clear downward component so CricketBallBounce detects the bounce
-                            float downwardSpeed = Mathf.Max(4.5f, resumeSpeed * 0.35f);
-                            Vector3 resumeVelocity = finalDir * resumeSpeed + Vector3.down * downwardSpeed;
+                            Vector3 resumeVelocity;
+                            if (styled)
+                            {
+                                // The real arrival velocity of the ballistic flight
+                                resumeVelocity = styledEntry;
+                            }
+                            else
+                            {
+                                // Legacy: resume motion along the last path direction
+                                float resumeSpeed = Mathf.Max(10f, ballSpeed * 1.0f);
+                                // Ensure a clear downward component so CricketBallBounce detects the bounce
+                                float downwardSpeed = Mathf.Max(4.5f, resumeSpeed * 0.35f);
+                                resumeVelocity = finalDir * resumeSpeed + Vector3.down * downwardSpeed;
+                            }
                             // Nudge position slightly above target so it falls onto pitch
                             currentBallInstance.transform.position = targetPosition + Vector3.up * 0.03f;
                             rbFollow.linearVelocity = resumeVelocity;
@@ -1898,6 +1929,77 @@ namespace CricketGame
         public GameObject GetCurrentBowlerInstance()
         {
             return currentBowlerInstance;
+        }
+
+        // ---------- Public API used by BowlingSession / HUD / camera views ----------
+        public DeliverySystem DeliverySystemRef => deliverySystem;
+        public SpeedController SpeedControllerRef => speedController;
+        public Transform UmpireWicket => umpireWicket;
+        public Transform BatsmanWicket => batsmanWicket;
+        public Transform TargetTransform => target;
+
+        public DeliveryType GetCurrentDeliveryType()
+        {
+            return deliverySystem != null ? deliverySystem.GetCurrentDeliveryType() : DeliveryType.Flat;
+        }
+
+        /// <summary>Index of the selected bowler in availableBowlerPrefabs (-1 if none).</summary>
+        public int GetSelectedBowlerIndex()
+        {
+            if (availableBowlerPrefabs == null || selectedBowlerPrefab == null) return -1;
+            return System.Array.IndexOf(availableBowlerPrefabs, selectedBowlerPrefab);
+        }
+
+        /// <summary>Spawn mapping (both bowling-side points) for the current bowler.</summary>
+        public BowlerSpawnMapping GetCurrentSpawnMapping()
+        {
+            return currentBowlerInstance != null ? GetSpawnMappingForBowler(currentBowlerInstance) : GetSpawnMappingForPrefab(selectedBowlerPrefab);
+        }
+
+        public BowlerSpawnMapping GetSpawnMapping(GameObject bowlerPrefab)
+        {
+            return GetSpawnMappingForPrefab(bowlerPrefab);
+        }
+
+        /// <summary>
+        /// Swap to another bowler from availableBowlerPrefabs and spawn him on his remembered side.
+        /// </summary>
+        public bool ChangeBowler(int index)
+        {
+            if (availableBowlerPrefabs == null || index < 0 || index >= availableBowlerPrefabs.Length) return false;
+            if (availableBowlerPrefabs[index] == null) return false;
+
+            if (currentBallInstance != null)
+            {
+                Destroy(currentBallInstance);
+                currentBallInstance = null;
+                ballIsBowled = false;
+            }
+
+            selectedBowlerPrefab = availableBowlerPrefabs[index];
+            InstantiateSelectedBowler();
+
+            if (currentBowlerInstance != null)
+            {
+                Transform spawn = GetCurrentBowlerSpawnPosition();
+                if (spawn != null)
+                {
+                    spawnPoint = spawn;
+                    ballSpawnPoint = spawn;
+                }
+                BowlerEvents.NotifyBowlerReady(currentBowlerInstance.transform);
+            }
+            return currentBowlerInstance != null;
+        }
+
+        /// <summary>
+        /// Put the current bowler on a specific side (true = Spawn 01, false = Spawn 02).
+        /// </summary>
+        public void SetBowlingSide(bool useSpawn01)
+        {
+            BowlerSpawnMapping mapping = GetCurrentSpawnMapping();
+            if (mapping == null || mapping.useSpawn01 == useSpawn01) return;
+            SwitchCurrentBowlerSpawnPosition();
         }
 
         /// <summary>
@@ -2392,6 +2494,14 @@ namespace CricketGame
                 // ?? ADDITIONAL: Preserve some horizontal momentum for realistic cricket bounce
                 newVelocity.x *= 0.9f; // Keep 90% of horizontal velocity
                 newVelocity.z *= 0.9f; // Keep 90% of horizontal velocity
+
+                // Style-aware pitch response (pace skids on and kicks, spin grips and sits lower)
+                if (styledBounce && currentBounces == 1)
+                {
+                    newVelocity = DeliveryPhysics.Bounce(bounceVelocity, lastDeliveryStyle);
+                    if (DeliveryPhysics.LogDeliveries)
+                        Debug.Log($"[DELIVERY] style={lastDeliveryStyle} in={bounceVelocity} out={newVelocity} length01={currentLength01:F2}");
+                }
                 
                 // 🎯 SPIN SWING EFFECT: Add lateral spin AFTER bounce (realistic cricket physics!)
                 // 🎯 DYNAMIC LATERAL CALCULATION: Works from ANY spawn point/direction
@@ -2406,7 +2516,7 @@ namespace CricketGame
                         if (legSpinDelivery != null && legSpinDelivery.enablePostBounceSpinEffect)
                         {
                             // Simple lateral spin calculation based on ball speed and spin strength
-                            float ballSpeed = bounceVelocity.magnitude;
+                            float ballSpeed = styledBounce ? new Vector2(newVelocity.x, newVelocity.z).magnitude : bounceVelocity.magnitude;
                             
                             // 🎯 CRITICAL FIX: Calculate lateral direction based on CURRENT ball direction
                             // This works from ANY spawn point, not just hardcoded X-axis
@@ -2431,7 +2541,7 @@ namespace CricketGame
                         if (offSpinDelivery != null && offSpinDelivery.enablePostBounceSpinEffect)
                         {
                             // Simple lateral spin calculation based on ball speed and spin strength
-                            float ballSpeed = bounceVelocity.magnitude;
+                            float ballSpeed = styledBounce ? new Vector2(newVelocity.x, newVelocity.z).magnitude : bounceVelocity.magnitude;
                             
                             // 🎯 CRITICAL FIX: Calculate lateral direction based on CURRENT ball direction
                             // This works from ANY spawn point, not just hardcoded X-axis
@@ -2455,7 +2565,7 @@ namespace CricketGame
                         SeamInDelivery seamInDelivery = deliverySystem.GetComponent<SeamInDelivery>() ?? deliverySystem.transform.GetComponent<SeamInDelivery>();
                         if (seamInDelivery != null && seamInDelivery.enablePostBounceSeam)
                         {
-                            float ballSpeed = bounceVelocity.magnitude;
+                            float ballSpeed = styledBounce ? new Vector2(newVelocity.x, newVelocity.z).magnitude : bounceVelocity.magnitude;
                             
                             // Calculate lateral direction based on CURRENT ball direction
                             Vector3 forwardDirection = new Vector3(bounceVelocity.x, 0, bounceVelocity.z).normalized; // Ball's horizontal direction
@@ -2478,7 +2588,7 @@ namespace CricketGame
                         SeamOutDelivery seamOutDelivery = deliverySystem.GetComponent<SeamOutDelivery>() ?? deliverySystem.transform.GetComponent<SeamOutDelivery>();
                         if (seamOutDelivery != null && seamOutDelivery.enablePostBounceSeam)
                         {
-                            float ballSpeed = bounceVelocity.magnitude;
+                            float ballSpeed = styledBounce ? new Vector2(newVelocity.x, newVelocity.z).magnitude : bounceVelocity.magnitude;
                             
                             // Calculate lateral direction based on CURRENT ball direction
                             Vector3 forwardDirection = new Vector3(bounceVelocity.x, 0, bounceVelocity.z).normalized; // Ball's horizontal direction
@@ -2517,6 +2627,26 @@ namespace CricketGame
         /// <summary>
         /// Reset bounce state for new bowl
         /// </summary>
+        private bool styledBounce;
+        private DeliveryPhysics.Style lastDeliveryStyle = DeliveryPhysics.Style.Pace;
+
+        /// <summary>Post-bounce sideways strength of the current spin delivery (sign = turn direction), 0 for pace.</summary>
+        private float GetSpinTurnStrength(DeliveryType del)
+        {
+            if (deliverySystem == null) return 0f;
+            if (del == DeliveryType.LegSpin)
+            {
+                var d = deliverySystem.GetComponent<LegSpinDelivery>();
+                return d != null && d.enablePostBounceSpinEffect ? d.postBounceSpinStrength : 0f;
+            }
+            if (del == DeliveryType.OffSpin)
+            {
+                var d = deliverySystem.GetComponent<OffSpinDelivery>();
+                return d != null && d.enablePostBounceSpinEffect ? d.postBounceSpinStrength : 0f;
+            }
+            return 0f;
+        }
+
         void ResetBounceState()
         {
             currentBounces = 0;
@@ -2701,7 +2831,7 @@ namespace CricketGame
         {
             
             // Find all PlayerAnimationController components in the scene
-            PlayerAnimationController[] allBowlers = FindObjectsOfType<PlayerAnimationController>();
+            PlayerAnimationController[] allBowlers = FindObjectsByType<PlayerAnimationController>(FindObjectsSortMode.None);
             
             foreach (PlayerAnimationController bowler in allBowlers)
             {
@@ -2749,7 +2879,7 @@ namespace CricketGame
         {
             
             // Find all PlayerAnimationController components in the scene
-            PlayerAnimationController[] allBowlers = FindObjectsOfType<PlayerAnimationController>();
+            PlayerAnimationController[] allBowlers = FindObjectsByType<PlayerAnimationController>(FindObjectsSortMode.None);
             
             foreach (PlayerAnimationController bowler in allBowlers)
             {

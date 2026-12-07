@@ -56,5 +56,35 @@ namespace CricketGame
 		{
 			OnNextBallReady?.Invoke();
 		}
+
+		/// <summary>
+		/// Fired the moment a ball leaves the bowler's hand. Payload is the ball instance.
+		/// </summary>
+		public static event Action<GameObject> OnBallReleased;
+
+		public static void NotifyBallReleased(GameObject ball)
+		{
+			if (ball == null) return;
+			OnBallReleased?.Invoke(ball);
+		}
+
+		/// <summary>
+		/// Fired when a wicket is broken by the ball.
+		/// </summary>
+		public static event Action<WicketBreakingSystem> OnWicketBroken;
+
+		public static void NotifyWicketBroken(WicketBreakingSystem wicket)
+		{
+			OnWicketBroken?.Invoke(wicket);
+		}
+	}
+
+	/// <summary>
+	/// Shared switch that tells legacy keyboard handlers (AnimationTester, CameraFollowState, BowlerProfile...)
+	/// that a BowlingSession is driving input, so keys are only handled once and only in the right game state.
+	/// </summary>
+	public static class GameplayInputGate
+	{
+		public static bool ManagedBySession;
 	}
 }

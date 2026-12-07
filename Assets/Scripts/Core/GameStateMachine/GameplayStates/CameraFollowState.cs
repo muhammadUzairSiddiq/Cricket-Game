@@ -56,8 +56,8 @@ namespace CricketGame.GameplayStates
 
 		public void OnUpdate()
 		{
-			// Wait for P key to start bowling
-			if (Input.GetKeyDown(KeyCode.P))
+			// Wait for P key to start bowling (BowlingSession handles input when present)
+			if (!CricketGame.GameplayInputGate.ManagedBySession && Input.GetKeyDown(KeyCode.P))
 			{
 				if (stateMachine != null && !stateMachine.IsTransitioning())
 				{

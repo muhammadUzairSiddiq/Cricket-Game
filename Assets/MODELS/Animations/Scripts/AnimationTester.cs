@@ -55,28 +55,47 @@ namespace CricketBowlingAnimations
             UpdateOriginalPosition();
         }
 
+        /// <summary>Bowling style of this bowler (arm + type).</summary>
+        public BowlingAnimation Animation => bowlingAnimation;
+
+        /// <summary>True while the bowling animation state is playing.</summary>
+        public bool IsBowling => animator != null && animator.GetCurrentAnimatorStateInfo(0).IsName("Bowling");
+
         // Update is called once per frame
         void Update()
         {
+            if (animator == null) return;
+
             // change root motion mode.
-            animator.applyRootMotion = useRootMotion;
+            if (animator.applyRootMotion != useRootMotion)
+            {
+                animator.applyRootMotion = useRootMotion;
+            }
 
             // set the float in the animator correctly.
             animator.SetFloat(animatorBowlingTypeName, (int)bowlingAnimation + 1);
 
-            // check if the bowler isnt already bowling.
-            if (!animator.GetCurrentAnimatorStateInfo(0).IsName("Bowling"))
+            // Legacy 'P' key. When a BowlingSession drives the game it handles the key itself
+            // (only in the correct game state), so we skip it here to avoid bowling out of turn.
+            if (!CricketGame.GameplayInputGate.ManagedBySession && Input.GetKeyDown(KeyCode.P))
             {
-                // check if we get input for 'P'
-                if (Input.GetKeyDown(KeyCode.P))
-                {
-                    // Reset the bowler to origin.
-                    transform.position = originalPosition;
-
-                    // set the trigger.
-                    animator.SetTrigger(animatorBowlingTriggerName);
-                }
+                TriggerBowling();
             }
+        }
+
+        /// <summary>
+        /// Start the bowling run-up from the bowler's mark. Returns false if already bowling.
+        /// </summary>
+        public bool TriggerBowling()
+        {
+            if (animator == null || IsBowling) return false;
+
+            // Reset the bowler to origin.
+            transform.position = originalPosition;
+
+            // set the trigger.
+            animator.SetTrigger(animatorBowlingTriggerName);
+            return true;
         }
 
         /// <summary>

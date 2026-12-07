@@ -56,7 +56,8 @@ namespace CricketGame
         void Update()
         {
             if (!enableInput) return;
-            
+            if (GameplayInputGate.ManagedBySession) return; // BowlingSession owns bowling input
+
             HandleBowlingInput();
         }
         
@@ -67,7 +68,7 @@ namespace CricketGame
 		{
 			if (bowlingController == null)
 			{
-				bowlingController = FindObjectOfType<BowlingController>();
+				bowlingController = FindFirstObjectByType<BowlingController>();
 			}
 
 			if (bowlingController != null)

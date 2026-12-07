@@ -112,7 +112,7 @@ namespace CricketGame
         public void StartDestroyTimer()
         {
             // Check if auto-destroy is enabled from BallSettingsSO
-			BallSettingsSO ballSettingsSO = FindObjectOfType<BallSettingsSO>();
+			BallSettingsSO ballSettingsSO = FindFirstObjectByType<BallSettingsSO>();
 			if (ballSettingsSO != null && !ballSettingsSO.EnableAutoDestroy)
 			{
 				return;

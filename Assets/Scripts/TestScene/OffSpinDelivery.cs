@@ -240,7 +240,7 @@ namespace CricketGame
             if (!showCurvedPathInScene || !enableOffSpin || !enableCurvedPath)
                 return;
 
-            BowlingController bowlingController = FindObjectOfType<BowlingController>();
+            BowlingController bowlingController = FindFirstObjectByType<BowlingController>();
             if (bowlingController == null)
                 return;
 

@@ -31,7 +31,7 @@ namespace CricketGame.Core
 				stateMachine = GetComponent<GameStateMachine>();
 				if (stateMachine == null)
 				{
-					stateMachine = FindObjectOfType<GameStateMachine>();
+					stateMachine = FindFirstObjectByType<GameStateMachine>();
 				}
 			}
 
@@ -56,27 +56,27 @@ namespace CricketGame.Core
 			if (introCamState == null)
 				introCamState = GetComponent<IntroCamState>();
 			if (introCamState == null)
-				introCamState = FindObjectOfType<IntroCamState>();
+				introCamState = FindFirstObjectByType<IntroCamState>();
 
 			if (pitchCamState == null)
 				pitchCamState = GetComponent<PitchCamState>();
 			if (pitchCamState == null)
-				pitchCamState = FindObjectOfType<PitchCamState>();
+				pitchCamState = FindFirstObjectByType<PitchCamState>();
 
 			if (failedState == null)
 				failedState = GetComponent<FailedState>();
 			if (failedState == null)
-				failedState = FindObjectOfType<FailedState>();
+				failedState = FindFirstObjectByType<FailedState>();
 
 			if (cameraFollowState == null)
 				cameraFollowState = GetComponent<CameraFollowState>();
 			if (cameraFollowState == null)
-				cameraFollowState = FindObjectOfType<CameraFollowState>();
+				cameraFollowState = FindFirstObjectByType<CameraFollowState>();
 
 			if (bowlingState == null)
 				bowlingState = GetComponent<BowlingState>();
 			if (bowlingState == null)
-				bowlingState = FindObjectOfType<BowlingState>();
+				bowlingState = FindFirstObjectByType<BowlingState>();
 		}
 
 		/// <summary>

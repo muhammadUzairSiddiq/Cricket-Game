@@ -1,16 +1,20 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using CricketGame.Gameplay;
 
 namespace CricketGame
 {
 	/// <summary>
-	/// Smooth, optimized camera follow for the active bowler.
-	/// - Fixed center line: camera X can be locked to a field center so left/right bowler switches don't shift framing
-	/// - Initial hard-lock: sticks to player initially, then transitions to smooth follow
-	/// - Event-driven target updates via BowlerEvents, plus resilient auto-rescan when no event is fired
-	/// - No per-frame allocations; defensive null checks
+	/// Smooth, cinematic camera that follows the active bowler during the run-up.
+	/// - Pitch-aligned: the camera's heading comes from the pitch, not the bowler's body, so hip/shoulder
+	///   rotation in the delivery stride no longer swings the camera
+	/// - Bob-free: camera height is anchored to the ground, the subject is filtered (no stride bounce)
+	/// - Critically damped position, look-point and FOV (velocity-continuous, never snaps)
+	/// - Glides to a stop at the crease, eases into a telephoto zoom and tracks the released ball
+	/// - Very subtle handheld sway for a broadcast feel
 	/// </summary>
 	[RequireComponent(typeof(Camera))]
+	[DefaultExecutionOrder(1000)] // run after animation + PlayerAnimationController so we read the final pose
 	public class BowlerFollowCamera : MonoBehaviour
 	{
 		[Header("Follow Target")]
@@ -22,48 +26,84 @@ namespace CricketGame
 		[SerializeField, Tooltip("Tags that mark bowler prefabs in the scene; searched first for target")] private string[] bowlerTags = new[] { "Fast Bowler", "Spin Bowler", "Medium Pace Bowler" };
 
 		[Header("Framing / Field Center")]
-		[SerializeField, Tooltip("Lock camera X to this world value so it stays centered between stumps")] private bool lockXToCenter = true;
+		[SerializeField, Tooltip("Lock camera X to this world value so it stays centered between stumps (used when the pitch can't be resolved)")] private bool lockXToCenter = true;
 		[SerializeField, Tooltip("World X coordinate for center line")] private float centerLineX = 0f;
+		[SerializeField, Tooltip("Use the pitch direction for the camera heading instead of the bowler's facing")] private bool alignToPitch = true;
+		[SerializeField, Range(0f, 1f), Tooltip("How much the camera drifts sideways with the bowler (0 = stays on the pitch centre line)")] private float lateralFollow = 0.3f;
+		[SerializeField, Range(0f, 0.6f), Tooltip("How much the framing leans toward the batsman's stumps")] private float lookAhead = 0.18f;
 
 		[Header("Follow Settings")]
 		[SerializeField] private Vector3 followOffset = new Vector3(0f, 3.5f, -6.5f);
 		[SerializeField] private Vector3 lookAtOffset = new Vector3(0f, 1.5f, 0f);
-		[SerializeField, Tooltip("Time to reach target position; lower = snappier, higher = smoother (only used when Stable Position Smoothing is off)")] private float positionDampTime = 0.18f;
-		[SerializeField, Tooltip("Max SmoothDamp speed; limit large teleports (only used when Stable Position Smoothing is off)")] private float maxPositionSpeed = 40f;
-		[SerializeField, Tooltip("Use exponential position smoothing for ultra-stable, jitter-free motion")] private bool stablePositionSmoothing = true;
-		[SerializeField, Tooltip("Strength of exponential smoothing (higher = snappier)")] private float positionSmoothingStrength = 12f;
-		[SerializeField, Tooltip("Rotation smoothing factor (deg/sec); 0 = no rotation smoothing")] private float rotationSmoothing = 10f;
+		[SerializeField, Tooltip("Time to reach target position; lower = snappier, higher = smoother")] private float positionDampTime = 0.18f;
 		[SerializeField] private bool alignToLookAt = true;
 
-		[Header("Initial Stickiness")] 
-		[SerializeField, Tooltip("Seconds to hard-lock to the bowler before blending to smoothing")] private float initialHardLockDuration = 0.25f;
-		[SerializeField, Tooltip("Seconds to blend from hard-lock to full smoothing after the lock period")] private float smoothBlendDuration = 0.3f;
+		[Header("Initial Ease-In")]
+		[SerializeField, Tooltip("Seconds of softer follow right after the camera starts following")] private float initialHardLockDuration = 0.25f;
+		[SerializeField, Tooltip("Seconds to blend to the normal follow response")] private float smoothBlendDuration = 0.3f;
 
 		[Header("Trigger Zoom")]
 		[SerializeField, Tooltip("Enable zoom when the bowler hits the trigger box (camera stop event)")] private bool enableTriggerZoom = true;
 		[SerializeField, Tooltip("Field of view to zoom into during the trigger event")] private float triggerZoomFieldOfView = 16f;
-		[SerializeField, Tooltip("Seconds to zoom from the original FOV into the trigger FOV")] private float triggerZoomInDuration = 0.6f;
+		[SerializeField, Tooltip("Approximate seconds to zoom in")] private float triggerZoomInDuration = 0.6f;
 		[SerializeField, Tooltip("Seconds to hold at the trigger FOV before zooming back out")] private float triggerZoomHoldDuration = 2f;
-		[SerializeField, Tooltip("Seconds to zoom back from the trigger FOV to the original FOV")] private float triggerZoomOutDuration = 0.6f;
+		[SerializeField, Tooltip("Approximate seconds to zoom back out")] private float triggerZoomOutDuration = 0.6f;
 
-		[Header("Performance")] 
-		[SerializeField, Tooltip("Skip rotation smoothing to reduce math cost")] private bool simpleLook = false;
+		[Header("Ball Tracking")]
+		[SerializeField, Tooltip("After the camera stops at the crease, turn to keep the released ball in frame")] private bool trackBallWhenPaused = true;
+		[SerializeField, Range(0f, 1f), Tooltip("How much the frame follows the ball vs. staying on the stumps")] private float ballTrackWeight = 0.6f;
+		[SerializeField, Tooltip("Seconds of smoothing on the ball-tracking look point")] private float ballTrackSmoothTime = 0.3f;
+
+		[Header("Cinematic Smoothing")]
+		[SerializeField, Tooltip("Smoothing of the bowler's ground position (tiny: only removes per-frame noise)")] private float subjectSmoothTime = 0.04f;
+		[SerializeField, Tooltip("How tightly the camera stays locked behind the bowler along the pitch. Small = the bowler stays steady on screen and his stride matches the ground")] private float alongSmoothTime = 0.05f;
+		[SerializeField, Tooltip("Smoothing of the point the camera looks at")] private float lookSmoothTime = 0.07f;
+		[SerializeField, Tooltip("How fast the camera glides to a stop at the crease")] private float stopDeceleration = 6f;
+		[SerializeField, Tooltip("Max speed carried into the glide-to-stop (prevents overshooting the bowler)")] private float maxGlideSpeed = 6f;
+		[SerializeField, Tooltip("Degrees of very subtle handheld sway (0 = off)")] private float handheldSway = 0f;
+		[SerializeField] private float handheldFrequency = 0.3f;
+
+		[Header("Performance")]
 		[SerializeField, Tooltip("Disable updates if target becomes too far (saves CPU). 0 = disabled")] private float maxFollowDistance = 0f;
 
 		// Internal state
-		private Vector3 velocityRef; // SmoothDamp velocity (cached)
 		private Transform cachedTransform;
-		private float followEnableTime;
-		private float nextRescanTime;
-		private bool followPaused;
 		private Camera cameraComponent;
 		private float originalFieldOfView;
 		private bool hasOriginalFieldOfView;
-		private Coroutine triggerZoomCoroutine;
+		private float followEnableTime;
+		private float nextRescanTime;
+		private bool followPaused;
+
+		private Vector3 rigPosition;     // camera position before sway
+		private Vector3 velocityRef;
+		private float alongVelocity, lateralVelocity, heightVelocity;
+		private Quaternion baseRotation = Quaternion.identity; // fixed camera rotation (when not aligning to a look point), never includes sway
+		private Quaternion lastAppliedRotation = Quaternion.identity;
+		private bool hasBaseRotation;
+		private Vector3 filteredSubject;
+		private Vector3 subjectVelocity;
+		private Vector3 smoothedForward = Vector3.forward;
+		private Vector3 smoothedLookPoint;
+		private Vector3 lookVelocity;
+		private bool subjectInitialised;
+		private GameObject trackedBall;
+		private Animator targetAnimator; // humanoid: follow the body centre of mass, which moves smoothly (the root transform surges every stride)
+
+		private bool zoomActive;
+		private float zoomStartTime;
+		private float fovVelocity;
+
+		// Home position storage for reset functionality
+		private Vector3 homePosition;
+		private Quaternion homeRotation;
+		private bool hasHomePosition;
 
 		private void Awake()
 		{
 			cachedTransform = transform;
+			rigPosition = cachedTransform.position;
+			smoothedLookPoint = cachedTransform.position + cachedTransform.forward * 10f;
 			cameraComponent = GetComponent<Camera>();
 			if (cameraComponent != null)
 			{
@@ -76,10 +116,9 @@ namespace CricketGame
 		{
 			BowlerEvents.OnBowlerReady += HandleBowlerReady;
 			BowlerEvents.OnBowlerStopFollow += HandleStopFollowing;
-			if (cachedTransform == null)
-			{
-				cachedTransform = transform; // cache for speed
-			}
+			BowlerEvents.OnBallReleased += HandleBallReleased;
+			if (cachedTransform == null) cachedTransform = transform;
+			rigPosition = cachedTransform.position;
 			SceneManager.activeSceneChanged += HandleSceneChanged;
 		}
 
@@ -87,18 +126,14 @@ namespace CricketGame
 		{
 			BowlerEvents.OnBowlerReady -= HandleBowlerReady;
 			BowlerEvents.OnBowlerStopFollow -= HandleStopFollowing;
+			BowlerEvents.OnBallReleased -= HandleBallReleased;
 			SceneManager.activeSceneChanged -= HandleSceneChanged;
-			if (triggerZoomCoroutine != null)
-			{
-				StopCoroutine(triggerZoomCoroutine);
-				triggerZoomCoroutine = null;
-			}
+			zoomActive = false;
 			RestoreOriginalFieldOfView();
 		}
 
 		private void Start()
 		{
-			// Safe initial binding: try to find an already-present bowler (e.g., from previous scene)
 			if (tryFindInitialBowler && target == null)
 			{
 				TryFindInitialBowler();
@@ -108,115 +143,264 @@ namespace CricketGame
 
 		private void Update()
 		{
-			// Check for P key to resume following (next ball)
-			if (followPaused && Input.GetKeyDown(KeyCode.P))
+			// Legacy P-key flow (the BowlingSession handles input when present)
+			if (followPaused && !GameplayInputGate.ManagedBySession && Input.GetKeyDown(KeyCode.P))
 			{
 				ResumeFollowing();
-				// Notify that next ball is ready (target will show again)
 				BowlerEvents.NotifyNextBallReady();
 			}
 		}
 
+		/// <summary>Ground position of the bowler: body centre of mass for humanoids, else the root.</summary>
+		private Vector3 SubjectPosition()
+		{
+			Vector3 p = target.position;
+			if (targetAnimator != null && targetAnimator.isHuman && targetAnimator.isActiveAndEnabled)
+			{
+				Vector3 com = CricketGame.Gameplay.BowlerAnimationPolish.BodyPosition(targetAnimator);
+				p.x = com.x;
+				p.z = com.z;
+			}
+			return p;
+		}
+
+		private static PitchGeometry CurrentPitch()
+		{
+			var session = BowlingSession.Instance;
+			var pitch = session != null ? session.Pitch : null;
+			return pitch != null && pitch.IsValid ? pitch : null;
+		}
+
 		private void LateUpdate()
 		{
+			float dt = Time.deltaTime;
+			if (dt <= 0f) return;
+
+			// Another script rotated us (home pose / state reset): that becomes the new base rotation
+			if (!hasBaseRotation || Quaternion.Angle(cachedTransform.rotation, lastAppliedRotation) > 0.5f)
+			{
+				baseRotation = cachedTransform.rotation;
+				hasBaseRotation = true;
+			}
+
+			// Another script moved us (state reset / home pose): adopt it so we never fight it
+			if ((cachedTransform.position - rigPosition).sqrMagnitude > 0.25f)
+			{
+				rigPosition = cachedTransform.position;
+				velocityRef = Vector3.zero;
+				alongVelocity = lateralVelocity = heightVelocity = 0f;
+			}
+
+			UpdateFieldOfView(dt);
+
 			if (followPaused)
 			{
-				return; // Camera frozen - no movement
+				UpdatePaused(dt);
+				ApplyPose();
+				return;
 			}
+
 			if (target == null)
 			{
-				// Rescan for a target if none (handles editor-instantiated prefabs without event)
 				if (rescanIfMissing && searchWholeSceneIfMissing && Time.time >= nextRescanTime)
 				{
 					nextRescanTime = Time.time + rescanInterval;
 					TryFindInitialBowler();
 				}
-				return; // Nothing to follow; zero work
+				return;
 			}
 
-			// Optional culling by distance (performance on wide shots)
-			if (maxFollowDistance > 0f)
+			if (maxFollowDistance > 0f && (rigPosition - target.position).sqrMagnitude > maxFollowDistance * maxFollowDistance)
 			{
-				float dist = (cachedTransform.position - target.position).sqrMagnitude;
-				if (dist > maxFollowDistance * maxFollowDistance)
-				{
-					return;
-				}
+				return;
 			}
 
-			// Desired position based on target and offset
-			Vector3 desiredPos = target.TransformPoint(followOffset);
-			if (lockXToCenter)
-			{
-				desiredPos.x = centerLineX; // keep camera centered along the pitch
-			}
+			PitchGeometry pitch = alignToPitch ? CurrentPitch() : null;
 
-			Vector3 newPos;
+			// 1) Filter the bowler's ground position (root-motion noise); height is ignored entirely so
+			//    the stride bounce never reaches the camera.
+			Vector3 raw = SubjectPosition();
+			if (!subjectInitialised) ResetSubjectFilter(raw);
+			filteredSubject = Vector3.SmoothDamp(filteredSubject, new Vector3(raw.x, 0f, raw.z), ref subjectVelocity, subjectSmoothTime, Mathf.Infinity, dt);
+			float groundY = pitch != null ? pitch.GroundY : raw.y;
+			Vector3 subject = new Vector3(filteredSubject.x, groundY, filteredSubject.z);
 
-			// Initial hard lock then blend to smooth
-			float timeSinceEnable = Time.time - followEnableTime;
-			if (timeSinceEnable <= initialHardLockDuration)
+			// 2) Camera heading: pitch direction (stable) or the bowler's smoothed facing (fallback)
+			Vector3 heading;
+			if (pitch != null)
 			{
-				newPos = desiredPos; // stick to player strictly
-			}
-			else if (timeSinceEnable <= initialHardLockDuration + smoothBlendDuration)
-			{
-				// progressively increase smoothing during blend window
-				float t = Mathf.InverseLerp(initialHardLockDuration, initialHardLockDuration + smoothBlendDuration, timeSinceEnable);
-				if (stablePositionSmoothing)
-				{
-					float strength = Mathf.Lerp(positionSmoothingStrength * 2f, positionSmoothingStrength, t);
-					float a = 1f - Mathf.Exp(-strength * Time.deltaTime);
-					newPos = Vector3.Lerp(cachedTransform.position, desiredPos, a);
-				}
-				else
-				{
-					float blendedDamp = Mathf.Lerp(0.02f, positionDampTime, t);
-					newPos = Vector3.SmoothDamp(cachedTransform.position, desiredPos, ref velocityRef, blendedDamp, maxPositionSpeed, Time.deltaTime);
-				}
+				heading = pitch.Forward;
 			}
 			else
 			{
-				if (stablePositionSmoothing)
+				Vector3 fwd = target.forward;
+				fwd.y = 0f;
+				if (fwd.sqrMagnitude > 0.0001f)
 				{
-					float a = 1f - Mathf.Exp(-positionSmoothingStrength * Time.deltaTime);
-					newPos = Vector3.Lerp(cachedTransform.position, desiredPos, a);
+					smoothedForward = Vector3.Slerp(smoothedForward, fwd.normalized, 1f - Mathf.Exp(-4f * dt)).normalized;
 				}
-				else
-				{
-					newPos = Vector3.SmoothDamp(cachedTransform.position, desiredPos, ref velocityRef, positionDampTime, maxPositionSpeed, Time.deltaTime);
-				}
+				heading = smoothedForward;
+			}
+			Quaternion yaw = Quaternion.LookRotation(heading, Vector3.up);
+
+			// 3) Desired camera position behind the bowler, pulled toward the pitch centre line
+			Vector3 desiredPos = subject + yaw * followOffset;
+			Vector3 lookTarget = subject + lookAtOffset;
+			if (pitch != null)
+			{
+				float lateral = pitch.Lateral(subject);
+				Vector3 toCentre = -pitch.Right * (lateral * (1f - lateralFollow));
+				desiredPos += toCentre;
+				lookTarget += toCentre * 0.85f;
+				desiredPos.y = pitch.GroundY + followOffset.y;
+
+				// Lean the framing slightly toward the far stumps, like a TV run-up shot
+				Vector3 farStumps = pitch.BatsmanEnd + Vector3.up * (lookAtOffset.y * 0.6f);
+				lookTarget = Vector3.Lerp(lookTarget, farStumps, lookAhead);
+			}
+			else if (lockXToCenter)
+			{
+				desiredPos.x = centerLineX;
+				lookTarget.x = centerLineX;
 			}
 
-			cachedTransform.position = newPos;
+			// 4) Critically damped follow with a soft ease-in after (re)starting
+			float sinceEnable = Time.time - followEnableTime;
+			float ease = Mathf.Clamp01(sinceEnable / Mathf.Max(0.01f, initialHardLockDuration + smoothBlendDuration));
+			ease = ease * ease * (3f - 2f * ease);
+			float easeMul = Mathf.Lerp(3f, 1f, ease);
+			float smoothTime = positionDampTime * easeMul;
+			if (pitch != null)
+			{
+				// Work in pitch space: lock tightly along the run-up (the bowler stays steady on screen and
+				// every stride of the animation reads against the ground), smooth only sideways/height.
+				Vector3 origin = pitch.BowlerEnd;
+				Vector3 fromOrigin = rigPosition - origin;
+				Vector3 toDesired = desiredPos - origin;
+				float along = Mathf.SmoothDamp(Vector3.Dot(fromOrigin, pitch.Forward), Vector3.Dot(toDesired, pitch.Forward), ref alongVelocity, alongSmoothTime * easeMul, Mathf.Infinity, dt);
+				float lateral = Mathf.SmoothDamp(Vector3.Dot(fromOrigin, pitch.Right), Vector3.Dot(toDesired, pitch.Right), ref lateralVelocity, smoothTime, Mathf.Infinity, dt);
+				float height = Mathf.SmoothDamp(rigPosition.y, desiredPos.y, ref heightVelocity, smoothTime, Mathf.Infinity, dt);
+				rigPosition = origin + pitch.Forward * along + pitch.Right * lateral;
+				rigPosition.y = height;
+				velocityRef = pitch.Forward * alongVelocity + pitch.Right * lateralVelocity + Vector3.up * heightVelocity;
+			}
+			else
+			{
+				rigPosition = Vector3.SmoothDamp(rigPosition, desiredPos, ref velocityRef, smoothTime, Mathf.Infinity, dt);
+			}
 
 			if (alignToLookAt)
 			{
-				Vector3 lookTarget = target.position + lookAtOffset;
-				if (lockXToCenter)
+				smoothedLookPoint = Vector3.SmoothDamp(smoothedLookPoint, lookTarget, ref lookVelocity, lookSmoothTime, Mathf.Infinity, dt);
+			}
+			ApplyPose();
+		}
+
+		/// <summary>
+		/// After the bowler hits the crease trigger: glide to a stop (no hard freeze) and keep the
+		/// released ball in frame without twitching.
+		/// </summary>
+		private void UpdatePaused(float dt)
+		{
+			if (velocityRef.sqrMagnitude > 0.000001f)
+			{
+				velocityRef = Vector3.ClampMagnitude(velocityRef, maxGlideSpeed);
+				rigPosition += velocityRef * dt;
+				velocityRef *= Mathf.Exp(-stopDeceleration * dt);
+			}
+
+			if (trackBallWhenPaused && trackedBall != null && trackedBall.activeInHierarchy)
+			{
+				Vector3 ball = trackedBall.transform.position;
+				PitchGeometry pitch = CurrentPitch();
+				Vector3 anchor = pitch != null ? pitch.BatsmanEnd + Vector3.up * (0.6f * pitch.Unit) : ball;
+				// Only follow the ball while it is in front of the camera
+				bool inFront = Vector3.Dot(ball - rigPosition, cachedTransform.forward) > 0.5f;
+				Vector3 goal = inFront ? Vector3.Lerp(anchor, ball, ballTrackWeight) : smoothedLookPoint;
+				// Pan with the ball but barely tilt: following its bounce up and down made the frame bob
+				if (inFront) goal.y = Mathf.Lerp(anchor.y, ball.y, 0.12f);
+				smoothedLookPoint = Vector3.SmoothDamp(smoothedLookPoint, goal, ref lookVelocity, ballTrackSmoothTime, Mathf.Infinity, dt);
+			}
+			else
+			{
+				lookVelocity *= Mathf.Exp(-stopDeceleration * dt);
+				smoothedLookPoint += lookVelocity * dt;
+			}
+		}
+
+		private void ApplyPose()
+		{
+			// Sway is layered on a clean base each frame, so it can never accumulate into drift
+			Quaternion rot = baseRotation;
+			Vector3 toTarget = smoothedLookPoint - rigPosition;
+			bool lookMode = alignToLookAt || (followPaused && trackBallWhenPaused);
+			if (lookMode && toTarget.sqrMagnitude > 0.0001f)
+			{
+				rot = Quaternion.LookRotation(toTarget.normalized, Vector3.up);
+			}
+
+			if (handheldSway > 0f)
+			{
+				float t = Time.time * handheldFrequency;
+				float lens = cameraComponent != null ? Mathf.Clamp01(cameraComponent.fieldOfView / 45f) : 1f;
+				float amp = handheldSway * lens; // telephoto stays steady
+				rot *= Quaternion.Euler(
+					(Mathf.PerlinNoise(t, 0.31f) - 0.5f) * 2f * amp,
+					(Mathf.PerlinNoise(0.67f, t) - 0.5f) * 2f * amp,
+					(Mathf.PerlinNoise(t * 0.6f, 4.2f) - 0.5f) * amp);
+			}
+
+			cachedTransform.SetPositionAndRotation(rigPosition, rot);
+			lastAppliedRotation = rot;
+		}
+
+		private void UpdateFieldOfView(float dt)
+		{
+			if (cameraComponent == null || !hasOriginalFieldOfView) return;
+
+			float goal = originalFieldOfView;
+			float smooth = Mathf.Max(0.05f, triggerZoomOutDuration * 0.4f);
+			if (zoomActive)
+			{
+				float t = Time.time - zoomStartTime;
+				if (t < triggerZoomInDuration + triggerZoomHoldDuration)
 				{
-					lookTarget.x = centerLineX; // keep look aligned with the center line as well
+					goal = Mathf.Clamp(triggerZoomFieldOfView, 5f, 179f);
+					smooth = Mathf.Max(0.05f, triggerZoomInDuration * 0.4f);
 				}
-				Vector3 toTarget = lookTarget - cachedTransform.position;
-				if (toTarget.sqrMagnitude > 0.0001f)
+				else if (t > triggerZoomInDuration + triggerZoomHoldDuration + triggerZoomOutDuration * 3f)
 				{
-					Quaternion targetRot = Quaternion.LookRotation(toTarget.normalized, Vector3.up);
-					if (simpleLook || rotationSmoothing <= 0.0001f)
-					{
-						cachedTransform.rotation = targetRot;
-					}
-					else
-					{
-						float s = 1f - Mathf.Exp(-rotationSmoothing * Time.deltaTime);
-						cachedTransform.rotation = Quaternion.Slerp(cachedTransform.rotation, targetRot, s);
-					}
+					zoomActive = false;
 				}
 			}
+			cameraComponent.fieldOfView = Mathf.SmoothDamp(cameraComponent.fieldOfView, goal, ref fovVelocity, smooth, Mathf.Infinity, dt);
+		}
+
+		private void ResetSubjectFilter(Vector3 subjectPos)
+		{
+			filteredSubject = new Vector3(subjectPos.x, 0f, subjectPos.z);
+			subjectVelocity = Vector3.zero;
+			Vector3 fwd = target != null ? target.forward : Vector3.forward;
+			fwd.y = 0f;
+			smoothedForward = fwd.sqrMagnitude > 0.0001f ? fwd.normalized : Vector3.forward;
+
+			// Start the look point where the camera is currently looking, so there is no jump
+			Vector3 look = subjectPos + lookAtOffset;
+			float d = Vector3.Distance(cachedTransform.position, look);
+			smoothedLookPoint = cachedTransform.position + cachedTransform.forward * Mathf.Max(1f, d);
+			lookVelocity = Vector3.zero;
+			rigPosition = cachedTransform.position;
+			subjectInitialised = true;
 		}
 
 		private void HandleBowlerReady(Transform newBowlerRoot)
 		{
 			SetTarget(newBowlerRoot);
+		}
+
+		private void HandleBallReleased(GameObject ball)
+		{
+			trackedBall = ball;
 		}
 
 		private void HandleStopFollowing()
@@ -227,107 +411,83 @@ namespace CricketGame
 
 		private void HandleSceneChanged(Scene a, Scene b)
 		{
-			// Scene changes can kill references; let’s try to reacquire next frame
 			nextRescanTime = 0f;
 		}
 
-		/// <summary>
-		/// Manually set the follow target (safe at runtime).
-		/// </summary>
+		/// <summary>Manually set the follow target (safe at runtime).</summary>
 		public void SetTarget(Transform newTarget)
 		{
 			target = newTarget;
-			velocityRef = Vector3.zero; // reset damping to avoid drift
-			followEnableTime = Time.time; // restart hard-lock phase
+			targetAnimator = newTarget != null ? newTarget.GetComponentInChildren<Animator>() : null;
+			velocityRef = Vector3.zero;
+			alongVelocity = lateralVelocity = heightVelocity = 0f;
+			subjectInitialised = false;
+			followEnableTime = Time.time;
 		}
 
-		/// <summary>
-		/// Stop following the current target immediately.
-		/// </summary>
+		/// <summary>Stop following the current target immediately.</summary>
 		public void StopFollowing()
 		{
 			target = null;
 		}
 
-		/// <summary>
-		/// Pause following without losing the current target.
-		/// </summary>
+		/// <summary>Pause following without losing the current target.</summary>
 		public void PauseFollowing()
 		{
 			followPaused = true;
+			if (!alignToLookAt)
+			{
+				// Hand over from the fixed rotation to ball tracking without a jump
+				smoothedLookPoint = rigPosition + baseRotation * Vector3.forward * 12f;
+				lookVelocity = Vector3.zero;
+			}
 		}
 
-		/// <summary>
-		/// Resume following the current target.
-		/// </summary>
+		/// <summary>Resume following the current target.</summary>
 		public void ResumeFollowing()
 		{
 			followPaused = false;
-			followEnableTime = Time.time; // reapply initial lock/blend on resume
-			if (triggerZoomCoroutine != null)
-			{
-				StopCoroutine(triggerZoomCoroutine);
-				triggerZoomCoroutine = null;
-			}
-			RestoreOriginalFieldOfView();
+			trackedBall = null;
+			subjectInitialised = false;
+			followEnableTime = Time.time;
+			zoomActive = false; // FOV eases back out instead of snapping
 		}
 
-		/// <summary>
-		/// Trigger a rescan of the scene to find a bowler if none assigned.
-		/// </summary>
 		[ContextMenu("Rescan For Bowler")]
 		public void RequestRetarget()
 		{
 			TryFindInitialBowler();
 		}
 
-		/// <summary>
-		/// Attempts to find a bowler instance in scene preferring real bowler GameObjects over controllers.
-		/// </summary>
+		/// <summary>Finds a bowler instance in the scene by tag.</summary>
 		private void TryFindInitialBowler()
 		{
-			// Only use tags. Do NOT fall back to names or controllers.
-			if (bowlerTags != null)
+			if (bowlerTags == null) return;
+			for (int t = 0; t < bowlerTags.Length; t++)
 			{
-				for (int t = 0; t < bowlerTags.Length; t++)
+				string tag = bowlerTags[t];
+				if (string.IsNullOrEmpty(tag)) continue;
+				try
 				{
-					string tag = bowlerTags[t];
-					if (string.IsNullOrEmpty(tag)) continue;
-					try
+					var candidates = GameObject.FindGameObjectsWithTag(tag);
+					for (int i = 0; i < candidates.Length; i++)
 					{
-						var candidates = GameObject.FindGameObjectsWithTag(tag);
-						for (int i = 0; i < candidates.Length; i++)
+						var go = candidates[i];
+						if (go != null && go.activeInHierarchy)
 						{
-							var go = candidates[i];
-							if (go != null && go.activeInHierarchy)
-							{
-								SetTarget(go.transform);
-								return;
-							}
+							SetTarget(go.transform);
+							return;
 						}
 					}
-					catch (UnityException)
-					{
-						// Tag not defined in project; skip safely
-					}
 				}
-			}
-
-			// If we got here, no tagged bowler was found. Do not choose anything else.
-			if (target == null)
-			{
-				// no target found; will wait for event
+				catch (UnityException)
+				{
+					// Tag not defined in project; skip safely
+				}
 			}
 		}
 
-		// Home position storage for reset functionality
-		private Vector3 homePosition;
-		private Quaternion homeRotation;
-		private bool hasHomePosition = false;
-
-		/// <summary>
-		/// Capture current camera pose as home position for reset
-		/// </summary>
+		/// <summary>Capture current camera pose as home position for reset.</summary>
 		public void CaptureCurrentAsHome()
 		{
 			homePosition = cachedTransform.position;
@@ -335,82 +495,28 @@ namespace CricketGame
 			hasHomePosition = true;
 		}
 
-		/// <summary>
-		/// Reset camera to home position
-		/// </summary>
+		/// <summary>Reset camera to home position (hard cut for a new ball).</summary>
 		public void ResetToHome()
 		{
 			if (hasHomePosition)
 			{
-				cachedTransform.position = homePosition;
-				cachedTransform.rotation = homeRotation;
-				velocityRef = Vector3.zero; // Reset damping
+				cachedTransform.SetPositionAndRotation(homePosition, homeRotation);
+				rigPosition = homePosition;
+				velocityRef = Vector3.zero;
+				alongVelocity = lateralVelocity = heightVelocity = 0f;
+				subjectInitialised = false;
 			}
+			zoomActive = false;
+			fovVelocity = 0f;
 			RestoreOriginalFieldOfView();
 		}
 
 		private void StartTriggerZoom()
 		{
-			if (!enableTriggerZoom || cameraComponent == null || !hasOriginalFieldOfView)
-			{
-				return;
-			}
-
-			if (Mathf.Approximately(triggerZoomFieldOfView, originalFieldOfView))
-			{
-				return;
-			}
-
-			if (triggerZoomCoroutine != null)
-			{
-				StopCoroutine(triggerZoomCoroutine);
-			}
-
-			triggerZoomCoroutine = StartCoroutine(TriggerZoomRoutine());
-		}
-
-		private System.Collections.IEnumerator TriggerZoomRoutine()
-		{
-			float startFov = cameraComponent.fieldOfView;
-			float targetFov = Mathf.Clamp(triggerZoomFieldOfView, 5f, 179f);
-			float elapsed = 0f;
-
-			if (triggerZoomInDuration > 0.0001f)
-			{
-				while (elapsed < triggerZoomInDuration)
-				{
-					elapsed += Time.deltaTime;
-					float t = Mathf.Clamp01(elapsed / triggerZoomInDuration);
-					cameraComponent.fieldOfView = Mathf.Lerp(startFov, targetFov, t);
-					yield return null;
-				}
-			}
-			else
-			{
-				cameraComponent.fieldOfView = targetFov;
-			}
-
-			if (triggerZoomHoldDuration > 0f)
-			{
-				yield return new WaitForSeconds(triggerZoomHoldDuration);
-			}
-
-			elapsed = 0f;
-			float currentFov = cameraComponent.fieldOfView;
-
-			if (triggerZoomOutDuration > 0.0001f)
-			{
-				while (elapsed < triggerZoomOutDuration)
-				{
-					elapsed += Time.deltaTime;
-					float t = Mathf.Clamp01(elapsed / triggerZoomOutDuration);
-					cameraComponent.fieldOfView = Mathf.Lerp(currentFov, originalFieldOfView, t);
-					yield return null;
-				}
-			}
-
-			RestoreOriginalFieldOfView();
-			triggerZoomCoroutine = null;
+			if (!enableTriggerZoom || cameraComponent == null || !hasOriginalFieldOfView) return;
+			if (Mathf.Approximately(triggerZoomFieldOfView, originalFieldOfView)) return;
+			zoomActive = true;
+			zoomStartTime = Time.time;
 		}
 
 		private void RestoreOriginalFieldOfView()

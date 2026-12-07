@@ -32,6 +32,13 @@ namespace CricketGame.GameplayStates
 
 		public string StateName => "PitchCam";
 
+		/// <summary>Seconds left to set line/length and speed before timeout.</summary>
+		public float TimeRemaining => Mathf.Max(0f, timeLimit - elapsedTime);
+		public float TimeLimit => timeLimit;
+
+		/// <summary>Freeze the countdown (e.g. while the bowler-selection menu is open).</summary>
+		public bool PauseTimer { get; set; }
+
 		public void OnEnter()
 		{
 			stateMachine = GetComponent<GameStateMachine>();
@@ -140,7 +147,10 @@ namespace CricketGame.GameplayStates
 
 		public void OnUpdate()
 		{
-			elapsedTime += Time.deltaTime;
+			if (!PauseTimer)
+			{
+				elapsedTime += Time.deltaTime;
+			}
 
 			// CRITICAL: Force reset transition flag if stuck (safety mechanism)
 			if (stateMachine != null && stateMachine.IsTransitioning() && elapsedTime > timeLimit + 1f)
@@ -301,7 +311,7 @@ namespace CricketGame.GameplayStates
 					else
 					{
 						// Scale is already hidden - try to get from PlayerAnimationController
-						PlayerAnimationController animController = FindObjectOfType<PlayerAnimationController>();
+						PlayerAnimationController animController = FindFirstObjectByType<PlayerAnimationController>();
 						if (animController != null)
 						{
 							// Get original scale from PlayerAnimationController

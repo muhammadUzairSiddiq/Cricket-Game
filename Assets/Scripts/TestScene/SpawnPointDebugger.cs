@@ -23,10 +23,10 @@ public class SpawnPointDebugger : MonoBehaviour
     {
         // Auto-find references if not assigned
         if (bowlingController == null)
-            bowlingController = FindObjectOfType<BowlingController>();
+            bowlingController = FindFirstObjectByType<BowlingController>();
         
         if (playerAnimationController == null)
-            playerAnimationController = FindObjectOfType<PlayerAnimationController>();
+            playerAnimationController = FindFirstObjectByType<PlayerAnimationController>();
         
         if (target == null)
         {

@@ -23,6 +23,10 @@ namespace CricketGame
         private Vector3[] path;
         private System.Action onComplete;
         private Vector3 previousPosition;
+        private bool horizontalTiming; // speed is horizontal speed: equal XZ steps take equal time (ballistic paths)
+
+        /// <summary>Follow a ballistic path at constant horizontal speed (height comes from the path itself).</summary>
+        public void SetHorizontalTiming(bool on) { horizontalTiming = on; }
 
         public void Initialize(Vector3[] worldPath, float pathSpeed, float addedArcHeight, System.Action onDone, bool disableObstacles = false)
         {
@@ -72,7 +76,9 @@ namespace CricketGame
             cum[0] = 0f;
             for (int i = 1; i < path.Length; i++)
             {
-                totalLen += Vector3.Distance(path[i - 1], path[i]);
+                Vector3 segD = path[i] - path[i - 1];
+                if (horizontalTiming) segD.y = 0f;
+                totalLen += segD.magnitude;
                 cum[i] = totalLen;
             }
             if (totalLen < 0.0001f) { 
@@ -253,7 +259,7 @@ namespace CricketGame
         private bool ShouldDestroyPathFollower()
         {
             // Find BallSettingsSO to check auto-destroy setting
-            BallSettingsSO ballSettingsSO = FindObjectOfType<BallSettingsSO>();
+            BallSettingsSO ballSettingsSO = FindFirstObjectByType<BallSettingsSO>();
             if (ballSettingsSO != null && !ballSettingsSO.EnableAutoDestroy)
             {
                 return false;

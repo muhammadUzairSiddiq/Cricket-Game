@@ -25,7 +25,7 @@ public class BowlerProfile : MonoBehaviour
 	{
 		if (bowlingController == null)
 		{
-			bowlingController = FindObjectOfType<BowlingController>();
+			bowlingController = FindFirstObjectByType<BowlingController>();
 		}
 	}
 
@@ -33,13 +33,16 @@ public class BowlerProfile : MonoBehaviour
 	{
 		if (bowlingController == null)
 		{
-			bowlingController = FindObjectOfType<BowlingController>();
+			bowlingController = FindFirstObjectByType<BowlingController>();
 		}
 	}
 
 	void Update()
 	{
 		if (bowlingController == null) return;
+
+		// When a BowlingSession drives the game it owns these hotkeys (with game-state checks)
+		if (GameplayInputGate.ManagedBySession) return;
 
 		// Delivery type hotkeys (1/2/3)
 		if (Input.GetKeyDown(KeyCode.Alpha1))
@@ -88,6 +91,23 @@ public class BowlerProfile : MonoBehaviour
 	public DeliveryType GetDefaultDeliveryType()
 	{
 		return defaultDeliveryType;
+	}
+
+	/// <summary>
+	/// Every delivery this bowler can bowl (default + hotkeys + allowed list), no duplicates, default first.
+	/// </summary>
+	public List<DeliveryType> GetSelectableDeliveries()
+	{
+		var result = new List<DeliveryType> { defaultDeliveryType };
+		void Add(DeliveryType t) { if (!result.Contains(t)) result.Add(t); }
+		Add(hotkey1);
+		Add(hotkey2);
+		Add(hotkey3);
+		if (allowedDeliveryTypes != null)
+		{
+			foreach (var t in allowedDeliveryTypes) Add(t);
+		}
+		return result;
 	}
 
 	/// <summary>

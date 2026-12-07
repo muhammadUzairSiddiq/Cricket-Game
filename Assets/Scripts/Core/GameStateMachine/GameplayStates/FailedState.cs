@@ -14,6 +14,8 @@ namespace CricketGame.GameplayStates
 		[SerializeField] private TextMeshProUGUI timeoutText;
 		[SerializeField] private float displayDuration = 3f;
 		[SerializeField] private bool autoReturnToMenu = false;
+		[Tooltip("Camera kept on while TIMEOUT is shown (auto-finds 'Pitch Cam')")]
+		[SerializeField] private Camera fallbackCamera;
 
 		private GameStateMachine stateMachine;
 		private float elapsedTime;
@@ -42,6 +44,24 @@ namespace CricketGame.GameplayStates
 		public void OnUpdate()
 		{
 			elapsedTime += Time.deltaTime;
+
+			// PitchCam switches its camera off when it exits into this state, which left nothing
+			// rendering ("No cameras rendering"). Keep the pitch view visible behind the TIMEOUT text.
+			if (fallbackCamera == null)
+			{
+				foreach (var cam in Resources.FindObjectsOfTypeAll<Camera>())
+				{
+					if (cam != null && cam.gameObject.scene.IsValid() && cam.gameObject.name.Contains("Pitch Cam"))
+					{
+						fallbackCamera = cam;
+						break;
+					}
+				}
+			}
+			if (fallbackCamera != null && !fallbackCamera.gameObject.activeSelf)
+			{
+				fallbackCamera.gameObject.SetActive(true);
+			}
 
 			// Return to PitchCam after displayDuration or when user presses P
 			if (elapsedTime >= displayDuration || Input.GetKeyDown(KeyCode.P))

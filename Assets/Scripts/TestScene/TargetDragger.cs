@@ -54,7 +54,7 @@ public class TargetDragger : MonoBehaviour
         mainCamera = Camera.main;
         if (mainCamera == null)
         {
-            mainCamera = FindObjectOfType<Camera>();
+            mainCamera = FindFirstObjectByType<Camera>();
         }
         
         // 🎯 CRITICAL: Ensure target has a collider for raycast detection
@@ -167,6 +167,12 @@ public class TargetDragger : MonoBehaviour
     /// </summary>
     void StartDragging(Vector3 inputPosition)
     {
+        // Ignore clicks that land on the bowling HUD buttons/panels
+        if (CricketGame.UI.BowlingHUD.IsScreenPointOverHud(inputPosition))
+        {
+            return;
+        }
+
         // 🎯 ENHANCED: Use proper raycast to detect if we clicked on the target
         if (IsClickOnTarget(inputPosition))
         {

@@ -158,7 +158,8 @@ namespace CricketGame
                 return;
             }
             isBroken = true;
-            
+            BowlerEvents.NotifyWicketBroken(this);
+
             // Play break sound
             if (breakSound != null && audioSource != null)
             {

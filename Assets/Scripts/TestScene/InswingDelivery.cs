@@ -257,7 +257,7 @@ namespace CricketGame
                 return;
                 
             // Find bowling controller to get start and target positions
-            BowlingController bowlingController = FindObjectOfType<BowlingController>();
+            BowlingController bowlingController = FindFirstObjectByType<BowlingController>();
             if (bowlingController == null)
                 return;
                 

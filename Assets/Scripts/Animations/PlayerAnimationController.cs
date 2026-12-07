@@ -108,7 +108,7 @@ public class PlayerAnimationController : MonoBehaviour
         // Auto-find BowlingController if not assigned
         if (bowlingController == null)
         {
-            bowlingController = FindObjectOfType<BowlingController>();
+            bowlingController = FindFirstObjectByType<BowlingController>();
         }
         
         // Auto-find Animation Spawn Point if not assigned
@@ -399,6 +399,14 @@ public class PlayerAnimationController : MonoBehaviour
     /// </summary>
     public Vector3 GetCurrentAnimatedSpawnPosition()
     {
+        // Release from the ball held in the bowling hand, so the real ball appears exactly where
+        // the held ball was (several prefabs point animationSpawnPoint at the wrong bone).
+        var polish = GetComponent<CricketGame.Gameplay.BowlerAnimationPolish>();
+        if (polish != null && polish.enabled && polish.HasHand)
+        {
+            return polish.BallWorldPosition;
+        }
+
         if (animationSpawnPoint != null)
         {
             // CRITICAL FIX: Always refresh to ensure we're using the scene instance's bone, not the prefab's bone
@@ -499,7 +507,7 @@ public class PlayerAnimationController : MonoBehaviour
         // Find BowlingController
         if (bowlingController == null)
         {
-            bowlingController = FindObjectOfType<BowlingController>();
+            bowlingController = FindFirstObjectByType<BowlingController>();
         }
         
         // Find Animation Spawn Point
