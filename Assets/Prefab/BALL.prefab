@@ -35,7 +35,7 @@ Transform:
   m_GameObject: {fileID: 8718896542698064258}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4.1632, y: 0.6082, z: 39.9471}
+  m_LocalPosition: {x: 5.4, y: 0.574, z: 15.619999}
   m_LocalScale: {x: 4.9227734, y: 4.9227734, z: 4.9227724}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -368,4 +368,3 @@ MonoBehaviour:
   collisionRadius: 0.3
   checkAnyCollision: 1
   forceBreakOnLowSpeed: 1
-  showDebugGizmos: 1
