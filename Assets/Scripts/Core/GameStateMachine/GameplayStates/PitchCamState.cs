@@ -13,6 +13,7 @@ namespace CricketGame.GameplayStates
 		[Header("Pitch Settings")]
 		[SerializeField] private float timeLimit = 15f;
 		[SerializeField] private Camera pitchCam;
+		public Camera PitchCamera => pitchCam;
 		[SerializeField] private SpeedController speedController;
 		[SerializeField] private Camera introCam; // optional: disabled on enter
 		[SerializeField] private CricketGame.BowlerFollowCamera bowlerFollowCamera; // optional: disabled on enter

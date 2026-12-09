@@ -44,14 +44,15 @@ namespace CricketGame.Gameplay
 		[SerializeField] private float swayFrequency = 0.35f;
 
 		[Header("Lenses (FOV)")]
-		[SerializeField] private float markFov = 42f;
-		[SerializeField] private float runUpFov = 38f;
-		[SerializeField] private float behindArmFov = 15f;
-		[SerializeField] private float batsmanFov = 48f;
-		[SerializeField] private float sideOnFov = 26f;
-		[SerializeField] private float stumpFov = 58f;
-		[SerializeField] private float keeperFov = 46f;
-		[SerializeField] private float wicketFov = 24f;
+		[SerializeField] private float markFov = 40f;
+		[SerializeField] private float runUpFov = 34f;
+		[SerializeField] private float behindArmFov = 11f;
+		[SerializeField] private float batsmanFov = 30f;
+		[SerializeField] private float sideOnFov = 20f;
+		[SerializeField] private float stumpFov = 50f;
+		[SerializeField] private float keeperFov = 36f;
+		[SerializeField] private float wicketFov = 22f;
+		[SerializeField] private float pitchCamFov = 30f;
 
 		public CameraView Current { get; private set; }
 		public static readonly CameraView[] AllViews = (CameraView[])Enum.GetValues(typeof(CameraView));
@@ -157,9 +158,26 @@ namespace CricketGame.Gameplay
 
 		private void HandleBallReleased(GameObject ball)
 		{
+			BallVisuals.Apply(ball);
+			SetTargetMarkerVisible(false);
 			trackedBall = ball;
 			ballVelInit = false;
 			reachedCrease = true;
+		}
+
+		// Broadcast look: the aiming ring is a planning aid, so hide it while the ball is live.
+		private bool targetHidden;
+		private void SetTargetMarkerVisible(bool visible)
+		{
+			GameObject target = null;
+			try { target = GameObject.FindWithTag("Target"); } catch { }
+			if (target == null) return;
+			foreach (var r in target.GetComponentsInChildren<Renderer>(true)) r.enabled = visible;
+			foreach (var ps in target.GetComponentsInChildren<ParticleSystem>(true))
+			{
+				if (visible) ps.Play(true); else ps.Clear(true);
+			}
+			targetHidden = !visible;
 		}
 
 		private void HandleWicket(WicketBreakingSystem wicket)
@@ -225,6 +243,7 @@ namespace CricketGame.Gameplay
 				OnStateChanged(lastState, state);
 				lastState = state;
 			}
+			if (state == "PitchCam") { PosePitchCam(session.Pitch); if (targetHidden) SetTargetMarkerVisible(true); }
 
 			bool gameplayState = state == "CameraFollow" || state == "Bowling";
 			bool wantDirector = gameplayState && Current != CameraView.Bowler && followCam.gameObject.activeInHierarchy;
@@ -519,7 +538,8 @@ namespace CricketGame.Gameplay
 			}
 			return new Pose
 			{
-				Position = p.BowlerEnd - p.Forward * (17f * u) + Vector3.up * (4.8f * u) + p.Right * (0.45f * u),
+				// Long telephoto from high behind the bowler's arm: the compressed, end-on TV picture
+				Position = p.BowlerEnd - p.Forward * (24f * u) + Vector3.up * (5.6f * u) + p.Right * (0.55f * u),
 				Look = look,
 				Fov = fov,
 				PosSmooth = 0.5f,
@@ -544,24 +564,43 @@ namespace CricketGame.Gameplay
 			};
 		}
 
-		// Striker's eye line
+		// Batting camera (as in modern cricket games): just behind and above the striker's stumps, looking
+		// straight down the pitch on a ~30 degree lens. The far stumps sit on the centre line, the whole
+		// run-up is in frame, and the ball grows toward the camera so line, length, swing and bounce read
+		// clearly. The frame stays locked on the pitch (no chasing the ball) - exactly what a batsman sees.
 		private Pose BatsmanPose(PitchGeometry p)
 		{
 			float u = p.Unit;
-			Vector3 baseLook = p.BowlerEnd + Vector3.up * 1.4f;
-			Vector3 pos = p.BatsmanEnd - p.Forward * Mathf.Max(0.9f, 1.25f * u) + p.Right * 0.1f + Vector3.up * 1.6f;
-			// Watch the bowler run in, then the ball - but never the follow-through or the ball at our feet
-			Vector3 look = !reachedCrease && !HasBall ? Vector3.Lerp(baseLook, BowlerPoint(p) + Vector3.up * 1.5f, 0.35f) : baseLook;
-			look = SoftBallLook(p, pos, look, 0.7f, 0.05f);
+			Vector3 pos = p.BatsmanEnd + p.Forward * (3.1f * u) + Vector3.up * (2.05f * u);
+			Vector3 look = p.BowlerEnd - p.Forward * (1.5f * u) + Vector3.up * (1.05f * u);
+			// Lift the frame a touch while the bowler runs in so his whole body is visible
+			if (!reachedCrease && !HasBall) look += Vector3.up * (0.25f * u);
 			return new Pose
 			{
 				Position = pos,
 				Look = look,
 				Fov = batsmanFov,
-				PosSmooth = 0.3f,
-				LookSmooth = 0.2f,
-				Sway = 0.7f
+				PosSmooth = 0.35f,
+				LookSmooth = 0.35f,
+				Sway = 0.15f
 			};
+		}
+
+		/// <summary>
+		/// Line-and-length (aiming) camera used while the player places the target: from behind the bowler's
+		/// stumps at umpire height, a tight lens on the striker's half of the pitch.
+		/// </summary>
+		private void PosePitchCam(PitchGeometry p)
+		{
+			if (session == null || session.PitchState == null) return;
+			Camera cam = session.PitchState.PitchCamera;
+			if (cam == null || p == null || !p.IsValid) return;
+			float u = p.Unit;
+			Vector3 pos = p.BowlerEnd - p.Forward * (2.2f * u) + Vector3.up * (3.4f * u);
+			Vector3 look = p.BatsmanEnd - p.Forward * (6.0f * u);
+			cam.transform.SetPositionAndRotation(pos, Quaternion.LookRotation(look - pos, Vector3.up));
+			cam.fieldOfView = pitchCamFov;
+			cam.nearClipPlane = 0.05f;
 		}
 
 		// Wicket-keeper's view: crouched behind the striker's stumps, just outside a right-hander's off stump.

@@ -77,6 +77,7 @@ namespace CricketGame.UI
 		private string lastState = "";
 		private CameraView lastView = (CameraView)(-1);
 		private bool paused;
+		private ConditionsPanelUI conditionsPanel;
 
 		public static bool IsScreenPointOverHud(Vector2 screenPoint)
 		{
@@ -101,6 +102,7 @@ namespace CricketGame.UI
 			BuildScoreboard();
 			BuildBanner();
 			BuildCameraPanel();
+			conditionsPanel = new ConditionsPanelUI(Main, new Vector2(-28, -206));
 			BuildDock();
 			paceMeter = new PaceMeterUI(Main);
 			BuildLastBallCard();
@@ -126,6 +128,7 @@ namespace CricketGame.UI
 		private void OnDestroy()
 		{
 			if (instance == this) instance = null;
+			conditionsPanel?.Dispose();
 			if (session != null)
 			{
 				session.SetupChanged -= RefreshSetup;
@@ -673,6 +676,7 @@ namespace CricketGame.UI
 				return;
 			}
 			if (paused) return;
+			if (session != null && !session.InputBlocked && session.State != "Bowling") conditionsPanel?.HandleKeys();
 
 			if (Input.GetKeyDown(KeyCode.B))
 			{

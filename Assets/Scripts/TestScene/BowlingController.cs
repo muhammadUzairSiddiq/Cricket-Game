@@ -1559,7 +1559,8 @@ namespace CricketGame
                         DeliveryType del = deliverySystem.GetCurrentDeliveryType();
                         lastDeliveryStyle = DeliveryPhysics.CurrentStyle(del);
                         float turn = GetSpinTurnStrength(del);
-                        path = DeliveryPhysics.ShapeFlight(path, lastDeliveryStyle, ballSpeed, -Mathf.Sign(turn) * (turn != 0f ? 1f : 0f),
+                        // Real ball physics from the release point to the chosen spot (swing, drift, dip, drag)
+                        path = DeliveryPhysics.SimulateFlight(path[0], path[path.Length - 1], ballSpeed, lastDeliveryStyle, del,
                             out styledEntry, out float flightTime);
                         addedArc = 0f;
                         timeToReach = flightTime;
@@ -1615,6 +1616,7 @@ namespace CricketGame
 
                     var follower = currentBallInstance.AddComponent<PathFollower>();
                     follower.SetHorizontalTiming(styled);
+                    if (styled) follower.SetTimedPath(timeToReach);
                     follower.Initialize(path, effectiveSpeed, addedArc, () =>
                     {
                         hasLanded = true;
@@ -2499,13 +2501,14 @@ namespace CricketGame
                 if (styledBounce && currentBounces == 1)
                 {
                     newVelocity = DeliveryPhysics.Bounce(bounceVelocity, lastDeliveryStyle);
+                    BallFlightAssist.Attach(ballToBounce); // real-scale gravity and drag after pitching
                     if (DeliveryPhysics.LogDeliveries)
                         Debug.Log($"[DELIVERY] style={lastDeliveryStyle} in={bounceVelocity} out={newVelocity} length01={currentLength01:F2}");
                 }
                 
                 // 🎯 SPIN SWING EFFECT: Add lateral spin AFTER bounce (realistic cricket physics!)
                 // 🎯 DYNAMIC LATERAL CALCULATION: Works from ANY spawn point/direction
-                if (deliverySystem != null && currentBounces == 1)
+                if (deliverySystem != null && currentBounces == 1 && !styledBounce) // styled physics already seams / turns
                 {
                     DeliveryType currentDelivery = deliverySystem.GetCurrentDeliveryType();
                     

@@ -1,0 +1,3 @@
+Sunny 43.24219
+SunnyCloudy 48.16406
+Overcast -1

@@ -28,6 +28,11 @@ namespace CricketGame
         /// <summary>Follow a ballistic path at constant horizontal speed (height comes from the path itself).</summary>
         public void SetHorizontalTiming(bool on) { horizontalTiming = on; }
 
+        private float timedDuration; // > 0: points are equally spaced in time, played back over this many seconds
+
+        /// <summary>Play the path as a time-sampled simulation (point i at time i/(n-1) * duration).</summary>
+        public void SetTimedPath(float duration) { timedDuration = duration; }
+
         public void Initialize(Vector3[] worldPath, float pathSpeed, float addedArcHeight, System.Action onDone, bool disableObstacles = false)
         {
             path = worldPath;
@@ -91,10 +96,19 @@ namespace CricketGame
             float traveled = 0f;
             previousPosition = transform.position; // Initialize previous position
 
-            while (traveled < totalLen)
+            float elapsed = 0f;
+            while (timedDuration > 0f ? elapsed < timedDuration : traveled < totalLen)
             {
                 traveled += speed * Time.deltaTime;
+                elapsed += Time.deltaTime;
                 float targetDist = Mathf.Clamp(traveled, 0f, totalLen);
+                if (timedDuration > 0f)
+                {
+                    // Time-sampled path: map elapsed time to a fractional point index, then to distance
+                    float fi = Mathf.Clamp01(elapsed / timedDuration) * (path.Length - 1);
+                    int i0 = Mathf.Min(Mathf.FloorToInt(fi), path.Length - 2);
+                    targetDist = Mathf.Lerp(cum[i0], cum[i0 + 1], fi - i0);
+                }
                 // find segment
                 int seg = 0;
                 while (seg < path.Length - 1 && cum[seg + 1] < targetDist) seg++;

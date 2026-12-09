@@ -32,6 +32,7 @@ namespace CricketGame.Gameplay
 
 			var go = new GameObject("[BOWLING GAME SYSTEMS]");
 			go.AddComponent<BowlingSession>();
+			go.AddComponent<EnvironmentDirector>();
 			go.AddComponent<CameraViewManager>();
 			go.AddComponent<BowlingSideMarkers>();
 			go.AddComponent<BowlingHUD>();
