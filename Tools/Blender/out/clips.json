@@ -1,0 +1,144 @@
+{
+ "fbx": "Batsman.fbx",
+ "fps": 60,
+ "axes": "Unity local space of the character root: +x off side, +y up, +z towards the bowler; metres; right-handed batsman",
+ "stanceSweetSpotNote": "contactFrame -1 means the clip has no bat-ball contact",
+ "clips": [
+  {
+   "name": "Idle_Stance",
+   "startFrame": 0,
+   "endFrame": 216,
+   "fps": 60,
+   "loop": true,
+   "contactFrame": -1
+  },
+  {
+   "name": "Backlift",
+   "startFrame": 0,
+   "endFrame": 45,
+   "fps": 60,
+   "loop": false,
+   "contactFrame": -1
+  },
+  {
+   "name": "Drive_Cover",
+   "startFrame": 0,
+   "endFrame": 108,
+   "fps": 60,
+   "loop": false,
+   "contactFrame": 36,
+   "contactTime": 0.6,
+   "sweetSpot": {
+    "x": 0.668,
+    "y": 0.312,
+    "z": 0.758
+   },
+   "batFaceNormal": {
+    "x": 0.693,
+    "y": 0.149,
+    "z": 0.705
+   },
+   "batVelocity": {
+    "x": 0.81,
+    "y": 1.45,
+    "z": 14.82
+   }
+  },
+  {
+   "name": "Pull",
+   "startFrame": 0,
+   "endFrame": 111,
+   "fps": 60,
+   "loop": false,
+   "contactFrame": 36,
+   "contactTime": 0.6,
+   "sweetSpot": {
+    "x": 0.868,
+    "y": 1.174,
+    "z": 0.548
+   },
+   "batFaceNormal": {
+    "x": -0.535,
+    "y": 0.014,
+    "z": 0.845
+   },
+   "batVelocity": {
+    "x": -9.95,
+    "y": -0.92,
+    "z": 12.5
+   }
+  },
+  {
+   "name": "Drive_Straight",
+   "startFrame": 0,
+   "endFrame": 108,
+   "fps": 60,
+   "loop": false,
+   "contactFrame": 36,
+   "contactTime": 0.6,
+   "sweetSpot": {
+    "x": 0.438,
+    "y": 0.295,
+    "z": 0.825
+   },
+   "batFaceNormal": {
+    "x": 0.375,
+    "y": 0.047,
+    "z": 0.926
+   },
+   "batVelocity": {
+    "x": -1.78,
+    "y": 2.33,
+    "z": 15.78
+   }
+  },
+  {
+   "name": "Flick",
+   "startFrame": 0,
+   "endFrame": 108,
+   "fps": 60,
+   "loop": false,
+   "contactFrame": 36,
+   "contactTime": 0.6,
+   "sweetSpot": {
+    "x": 0.378,
+    "y": 0.333,
+    "z": 0.672
+   },
+   "batFaceNormal": {
+    "x": -0.169,
+    "y": -0.066,
+    "z": 0.983
+   },
+   "batVelocity": {
+    "x": -2.91,
+    "y": 1.01,
+    "z": 16.05
+   }
+  },
+  {
+   "name": "Drive_Lofted",
+   "startFrame": 0,
+   "endFrame": 117,
+   "fps": 60,
+   "loop": false,
+   "contactFrame": 36,
+   "contactTime": 0.6,
+   "sweetSpot": {
+    "x": 0.432,
+    "y": 0.38,
+    "z": 0.848
+   },
+   "batFaceNormal": {
+    "x": 0.283,
+    "y": 0.196,
+    "z": 0.939
+   },
+   "batVelocity": {
+    "x": -0.68,
+    "y": 4.47,
+    "z": 17.36
+   }
+  }
+ ]
+}
