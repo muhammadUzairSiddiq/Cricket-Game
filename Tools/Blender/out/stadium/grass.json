@@ -1,0 +1,19 @@
+{
+ "patch_size_m": 1,
+ "instanced": true,
+ "shapes": "A-D, chosen at random, turned by 0/90/180/270 degrees",
+ "skip": "patches whose middle lies on the pitch: |x| < 1.4 and |z| < 11.5",
+ "rings_m": {
+  "Low": "none",
+  "Normal": {
+   "Normal": 11.5,
+   "Far": 17
+  },
+  "High": {
+   "Mid": 6.5,
+   "Normal": 13,
+   "Far": 22
+  }
+ },
+ "fade": "height scale from 1 at 55 % of the last ring to 0.15 at its end"
+}

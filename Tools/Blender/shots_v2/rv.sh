@@ -1,0 +1,1 @@
+B=/d/Tools/Blender/blender-5.3.1-windows-x64/blender.exe; F=30,46,58,66,74,88,120; timeout 100 $B -b --python-exit-code 3 --python shotrender.py -- $1 keeper+front $F 2>&1 | grep -E "^SHOT|line |rror: f" | grep -v PADS; /d/Tools/Blender/blender-5.3.1-windows-x64/5.3/python/bin/python.exe sheet.py $1 keeper+front $F 3 rv/$1.jpg

@@ -1,0 +1,1 @@
+o=$1; shift; export KEEP=1; echo $* | tr ' ' '\n' | xargs -P 1 -n 1 bash cl.sh; /d/Tools/Blender/blender-5.3.1-windows-x64/blender.exe -b --python-exit-code 3 --python reel.py -- D:/Cricket-Game/Previews/Batting/$o.mp4 $* 2>&1 | grep -E "REEL|Error"

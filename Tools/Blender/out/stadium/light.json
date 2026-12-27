@@ -1,0 +1,211 @@
+{
+ "note": "Colours linear. Unity intensity = Blender irradiance / pi (URP lights are not divided by pi). Positions in Unity axes, metres.",
+ "tone_mapping": "Blender AgX, Medium High Contrast. URP has no AgX: start with Neutral and compare with Previews/Stadium/approved.",
+ "day": {
+  "exposure_ev": 0.45,
+  "sun": {
+   "light_direction": [
+    0.6133,
+    -0.7193,
+    0.3261
+   ],
+   "to_sun": [
+    -0.6133,
+    0.7193,
+    -0.3261
+   ],
+   "euler_deg": [
+    46.0,
+    62.0,
+    0
+   ],
+   "color_linear": [
+    1.0,
+    0.945,
+    0.86
+   ],
+   "intensity": 1.592,
+   "angular_diameter_deg": 0.53
+  },
+  "sky": {
+   "texture": "sky_day.hdr",
+   "clamp_radiance_to": 4,
+   "strength": 1.0,
+   "brightest_column_u": 0.595,
+   "rule": "turn the panorama about Y until this column lies in the direction to_sun"
+  },
+  "ambient_up_linear": [
+   0.379,
+   0.447,
+   0.66
+  ],
+  "fog": "none"
+ },
+ "night": {
+  "exposure_ev": 0.0,
+  "towers": [
+   {
+    "position": [
+     84.176,
+     44.2,
+     -56.7699
+    ],
+    "aim": [
+     10.32,
+     0.0,
+     -6.96
+    ],
+    "color_linear": [
+     0.9,
+     0.955,
+     1.0
+    ],
+    "blender_watts": 62000,
+    "blender_area_m": [
+     9,
+     7
+    ],
+    "spread_deg": 120,
+    "directional_equivalent_intensity": 1.607
+   },
+   {
+    "position": [
+     -78.9966,
+     44.2,
+     -84.3939
+    ],
+    "aim": [
+     -9.66,
+     0.0,
+     -10.32
+    ],
+    "color_linear": [
+     0.9,
+     0.955,
+     1.0
+    ],
+    "blender_watts": 62000,
+    "blender_area_m": [
+     9,
+     7
+    ],
+    "spread_deg": 120,
+    "directional_equivalent_intensity": 1.297
+   },
+   {
+    "position": [
+     -72.1757,
+     44.2,
+     95.7432
+    ],
+    "aim": [
+     -8.82,
+     0.0,
+     11.7
+    ],
+    "color_linear": [
+     0.9,
+     0.955,
+     1.0
+    ],
+    "blender_watts": 62000,
+    "blender_area_m": [
+     9,
+     7
+    ],
+    "spread_deg": 120,
+    "directional_equivalent_intensity": 1.219
+   },
+   {
+    "position": [
+     76.5773,
+     44.2,
+     90.3219
+    ],
+    "aim": [
+     9.36,
+     0.0,
+     11.04
+    ],
+    "color_linear": [
+     0.9,
+     0.955,
+     1.0
+    ],
+    "blender_watts": 62000,
+    "blender_area_m": [
+     9,
+     7
+    ],
+    "spread_deg": 120,
+    "directional_equivalent_intensity": 1.245
+   }
+  ],
+  "sky_gradient": [
+   {
+    "sin_elevation": 0,
+    "color": [
+     0.05,
+     0.04,
+     0.04
+    ]
+   },
+   {
+    "sin_elevation": 0.07,
+    "color": [
+     0.022,
+     0.024,
+     0.036
+    ]
+   },
+   {
+    "sin_elevation": 0.25,
+    "color": [
+     0.006,
+     0.009,
+     0.022
+    ]
+   },
+   {
+    "sin_elevation": 0.75,
+    "color": [
+     0.0022,
+     0.004,
+     0.0125
+    ]
+   }
+  ],
+  "fog": "none",
+  "roof_lamps": {
+   "rule": "one warm point light per crowd bay, 2 m in front and 3 m above its middle, baked into the night lightmap only",
+   "used_in_approved_pictures": false
+  },
+  "glow_cards": [
+   {
+    "texture": "sg_glow.png",
+    "at": "each tower position",
+    "size_m": 60,
+    "color": [
+     0.62,
+     0.78,
+     1.0
+    ],
+    "strength": 0.38,
+    "power": 3.4
+   },
+   {
+    "texture": "sg_glow.png",
+    "at": "each tower position",
+    "size_m": 18,
+    "color": [
+     0.95,
+     0.98,
+     1.0
+    ],
+    "strength": 2.2,
+    "power": 2.6
+   }
+  ],
+  "glow_rule": "additive, facing the camera, hidden when the camera is behind the lamps"
+ }
+}

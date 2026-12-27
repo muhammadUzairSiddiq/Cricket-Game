@@ -1,0 +1,189 @@
+{
+ "SG_Trim": {
+  "surface": "opaque",
+  "base_map": "sg_trim_color.png",
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "tiling": [
+   1,
+   1
+  ],
+  "mask_map": "sg_trim_mask.png",
+  "mask_channels": "R metallic, A smoothness",
+  "emission": {
+   "day": 0,
+   "night_map": "sg_trim_emit.png",
+   "night_strength": 6.0
+  }
+ },
+ "SG_Cutout": {
+  "surface": "cutout",
+  "cutoff": 0.4,
+  "double_sided": true,
+  "base_map": "sg_cutout.png",
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "tiling": [
+   1,
+   1
+  ],
+  "metallic": 0,
+  "smoothness": 0.3,
+  "translucency": 0.5,
+  "emission": {
+   "day_strength_of_base_map": 0.1,
+   "night": 0
+  }
+ },
+ "SG_Ground": {
+  "surface": "opaque",
+  "base_map": "sg_ground.png",
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "tiling": [
+   1,
+   1
+  ],
+  "metallic": 0,
+  "smoothness": 0.05,
+  "specular": 0.12,
+  "detail_map": "sg_grass_detail.png",
+  "detail_rule": "color = base * (detail(worldXZ*0.45) * 3.6) * (detail(worldXZ*1.63) * 4.4)",
+  "bands_rule": "multiply by 1 + 0.15 * clamp(3.2*cos((x + (noise(worldXZ*0.35)-0.5)*1.1) * pi/5.6), -1, 1) * viewDir.z, viewDir = surface to camera",
+  "emission": 0
+ },
+ "SG_Pitch": {
+  "surface": "opaque",
+  "base_map": "sg_pitch_<look>.png",
+  "looks": [
+   "standard",
+   "green",
+   "dusty",
+   "flat"
+  ],
+  "approved_look": "standard",
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "tiling": [
+   1,
+   1
+  ],
+  "normal_map": "sg_pitch_<look>_n.png",
+  "normal_channels": "R x, G y (OpenGL, green up), B smoothness; rebuild z",
+  "metallic": 0,
+  "detail_map": "sg_pitch_detail.png",
+  "detail_rule": "mix 0.8 multiply: detail(worldXZ*2.3) * 2.0",
+  "emission": 0
+ },
+ "SG_Screen": {
+  "surface": "opaque",
+  "base_map": "sg_screen.png",
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "tiling": [
+   1,
+   1
+  ],
+  "metallic": 0,
+  "smoothness": 0.4,
+  "emission": {
+   "map": "sg_screen.png",
+   "day_strength": 1.2,
+   "night_strength": 2.2
+  }
+ },
+ "SG_Wicket": {
+  "surface": "opaque",
+  "base_map": "sg_wicket.png",
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "tiling": [
+   1,
+   1
+  ],
+  "metallic": 0,
+  "mask_map": "sg_wicket_m.png",
+  "mask_channels": "R LED mask, G smoothness",
+  "coat": 0.25,
+  "emission": 0,
+  "lit": {
+   "default": 0,
+   "per_object_property": "_Lit",
+   "rule": "k = mask.R * _Lit; base *= lerp(1, base_color, saturate(2.4*k)); emission = lerp(emission_color, core_color, mask.R^9) * emission_strength * k",
+   "base_color": [
+    0.55,
+    0.012,
+    0.006
+   ],
+   "emission_color": [
+    1.0,
+    0.012,
+    0.006
+   ],
+   "core_color": [
+    1.0,
+    0.05,
+    0.02
+   ],
+   "emission_strength": 1.6,
+   "flash": "first 0.25 s after the break, then steady"
+  }
+ },
+ "SG_GrassBlades": {
+  "surface": "opaque",
+  "double_sided": true,
+  "base_map": "sg_ground.png",
+  "uv_rule": "uv = worldXZ / 200 + 0.5",
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "smoothness": 0.45,
+  "specular": 0.25,
+  "translucency": 0.35,
+  "vertex_color": "linear rgb * 2.5 multiplies the map; alpha 0 = chalk (0.80, 0.79, 0.74)",
+  "bands_rule": "same as SG_Ground",
+  "emission": 0,
+  "normals": "use up (0,1,0)"
+ },
+ "SG_Crowd": {
+  "surface": "cutout",
+  "cutoff": 0.4,
+  "base_map": "sg_crowd.png",
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "tiling": [
+   1,
+   1
+  ],
+  "metallic": 0,
+  "smoothness": 0,
+  "translucency": 0.45,
+  "vertex_color": "linear rgb * 1.25 multiplies the map",
+  "uv2": "x = atlas cell of the exported pose, y = phase 0-1 of this person",
+  "animation": "16 cells across, 24 rows from the top, person*10 + frame; frames 0-1 sit, 2-3 clap, 4 rise, 5-6 cheer, 7-8 wave, 9 stand and clap. New uv = uv + (cell_new - cell) offset. Rules: frames() in Tools/Blender/crowd_preview.py",
+  "emission": 0
+ }
+}

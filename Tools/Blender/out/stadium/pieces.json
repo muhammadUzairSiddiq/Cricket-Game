@@ -1,0 +1,2912 @@
+[
+{
+"name": "Allen_Bay01_CrowdCards",
+"lod0": 1400,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Crowd"
+],
+"occluder": 0,
+"collider": null,
+"file": "Crowd"
+},
+{
+"name": "Allen_Bay01_Roof",
+"lod0": 216,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Allen_Bay01_Seats",
+"lod0": 300,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Allen_Bay01_Structure",
+"lod0": 2408,
+"lod1": 1988,
+"lod1_from_m": 95,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Clock_Tower",
+"lod0": 216,
+"lod1": 104,
+"lod1_from_m": 95,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Field"
+},
+{
+"name": "Compton_Bay01_CrowdCards",
+"lod0": 2328,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Crowd"
+],
+"occluder": 0,
+"collider": null,
+"file": "Crowd"
+},
+{
+"name": "Compton_Bay01_Roof",
+"lod0": 168,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Compton_Bay01_Seats",
+"lod0": 512,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Compton_Bay01_Structure",
+"lod0": 2171,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Compton_Bay02_CrowdCards",
+"lod0": 3672,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Crowd"
+],
+"occluder": 0,
+"collider": null,
+"file": "Crowd"
+},
+{
+"name": "Compton_Bay02_Roof",
+"lod0": 284,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Compton_Bay02_Seats",
+"lod0": 780,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Compton_Bay02_Structure",
+"lod0": 2652,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Compton_Bay03_CrowdCards",
+"lod0": 2728,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Crowd"
+],
+"occluder": 0,
+"collider": null,
+"file": "Crowd"
+},
+{
+"name": "Compton_Bay03_Roof",
+"lod0": 280,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Compton_Bay03_Seats",
+"lod0": 400,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Compton_Bay03_Structure",
+"lod0": 2190,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Compton_Bay04_CrowdCards",
+"lod0": 650,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Crowd"
+],
+"occluder": 0,
+"collider": null,
+"file": "Crowd"
+},
+{
+"name": "Compton_Bay04_Roof",
+"lod0": 42,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Compton_Bay04_Seats",
+"lod0": 88,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Compton_Bay04_Structure",
+"lod0": 901,
+"lod1": 745,
+"lod1_from_m": 95,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Edge_00_Boards",
+"lod0": 28,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_00_Fence",
+"lod0": 14,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_00_Rope",
+"lod0": 52,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_01_Boards",
+"lod0": 44,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_01_Fence",
+"lod0": 22,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_01_Rope",
+"lod0": 60,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_02_Boards",
+"lod0": 48,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_02_Fence",
+"lod0": 24,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_02_Rope",
+"lod0": 64,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_03_Boards",
+"lod0": 28,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_03_Fence",
+"lod0": 14,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_03_Rope",
+"lod0": 48,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_04_Boards",
+"lod0": 32,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_04_Fence",
+"lod0": 16,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_04_Rope",
+"lod0": 52,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_05_Boards",
+"lod0": 60,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_05_Fence",
+"lod0": 30,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_05_Rope",
+"lod0": 76,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_06_Boards",
+"lod0": 12,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_06_Fence",
+"lod0": 14,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_06_Rope",
+"lod0": 48,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_07_Boards",
+"lod0": 36,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_07_Fence",
+"lod0": 18,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_07_Rope",
+"lod0": 52,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_08_Boards",
+"lod0": 40,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_08_Fence",
+"lod0": 20,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_08_Rope",
+"lod0": 56,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_09_Boards",
+"lod0": 28,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_09_Fence",
+"lod0": 14,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_09_Rope",
+"lod0": 52,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_10_Boards",
+"lod0": 36,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_10_Fence",
+"lod0": 18,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_10_Rope",
+"lod0": 56,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_11_Boards",
+"lod0": 64,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_11_Fence",
+"lod0": 32,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edge_11_Rope",
+"lod0": 80,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Boundary"
+},
+{
+"name": "Edrich_Bay01_CrowdCards",
+"lod0": 386,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Crowd"
+],
+"occluder": 0,
+"collider": null,
+"file": "Crowd"
+},
+{
+"name": "Edrich_Bay01_Seats",
+"lod0": 88,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Edrich_Bay01_Structure",
+"lod0": 497,
+"lod1": 409,
+"lod1_from_m": 95,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Edrich_Bay02_CrowdCards",
+"lod0": 2422,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Crowd"
+],
+"occluder": 0,
+"collider": null,
+"file": "Crowd"
+},
+{
+"name": "Edrich_Bay02_Roof",
+"lod0": 232,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Edrich_Bay02_Seats",
+"lod0": 328,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Edrich_Bay02_Structure",
+"lod0": 1908,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Edrich_Bay03_CrowdCards",
+"lod0": 2534,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Crowd"
+],
+"occluder": 0,
+"collider": null,
+"file": "Crowd"
+},
+{
+"name": "Edrich_Bay03_Roof",
+"lod0": 274,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Edrich_Bay03_Seats",
+"lod0": 348,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Edrich_Bay03_Structure",
+"lod0": 2023,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Floodlight_NE",
+"lod0": 718,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Floodlights"
+},
+{
+"name": "Floodlight_NW",
+"lod0": 718,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Floodlights"
+},
+{
+"name": "Floodlight_SE",
+"lod0": 718,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Floodlights"
+},
+{
+"name": "Floodlight_SW",
+"lod0": 718,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Floodlights"
+},
+{
+"name": "Grand_Bay01_CrowdCards",
+"lod0": 1702,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Crowd"
+],
+"occluder": 0,
+"collider": null,
+"file": "Crowd"
+},
+{
+"name": "Grand_Bay01_Details",
+"lod0": 10,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Grand_Bay01_Roof",
+"lod0": 4,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Grand_Bay01_Seats",
+"lod0": 272,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Grand_Bay01_Structure",
+"lod0": 1610,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Grand_Bay02_CrowdCards",
+"lod0": 1790,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Crowd"
+],
+"occluder": 0,
+"collider": null,
+"file": "Crowd"
+},
+{
+"name": "Grand_Bay02_Roof",
+"lod0": 8,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Grand_Bay02_Seats",
+"lod0": 272,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Grand_Bay02_Structure",
+"lod0": 1824,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Grand_Bay03_CrowdCards",
+"lod0": 1856,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Crowd"
+],
+"occluder": 0,
+"collider": null,
+"file": "Crowd"
+},
+{
+"name": "Grand_Bay03_Roof",
+"lod0": 4,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Grand_Bay03_Seats",
+"lod0": 272,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Grand_Bay03_Structure",
+"lod0": 1796,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Grand_Bay04_CrowdCards",
+"lod0": 1856,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Crowd"
+],
+"occluder": 0,
+"collider": null,
+"file": "Crowd"
+},
+{
+"name": "Grand_Bay04_Roof",
+"lod0": 4,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Grand_Bay04_Seats",
+"lod0": 136,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Grand_Bay04_Structure",
+"lod0": 1618,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Grand_Bay05_CrowdCards",
+"lod0": 1832,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Crowd"
+],
+"occluder": 0,
+"collider": null,
+"file": "Crowd"
+},
+{
+"name": "Grand_Bay05_Roof",
+"lod0": 8,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Grand_Bay05_Seats",
+"lod0": 272,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Grand_Bay05_Structure",
+"lod0": 1822,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Grand_Bay06_CrowdCards",
+"lod0": 1708,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Crowd"
+],
+"occluder": 0,
+"collider": null,
+"file": "Crowd"
+},
+{
+"name": "Grand_Bay06_Details",
+"lod0": 10,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Grand_Bay06_Roof",
+"lod0": 8,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Grand_Bay06_Seats",
+"lod0": 272,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Grand_Bay06_Structure",
+"lod0": 1618,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Grass_Patch_A_Far",
+"lod0": 300,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_GrassBlades"
+],
+"occluder": 0,
+"collider": null,
+"file": "Grass"
+},
+{
+"name": "Grass_Patch_A_Mid",
+"lod0": 2600,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_GrassBlades"
+],
+"occluder": 0,
+"collider": null,
+"file": "Grass"
+},
+{
+"name": "Grass_Patch_A_Normal",
+"lod0": 800,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_GrassBlades"
+],
+"occluder": 0,
+"collider": null,
+"file": "Grass"
+},
+{
+"name": "Grass_Patch_B_Far",
+"lod0": 300,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_GrassBlades"
+],
+"occluder": 0,
+"collider": null,
+"file": "Grass"
+},
+{
+"name": "Grass_Patch_B_Mid",
+"lod0": 2600,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_GrassBlades"
+],
+"occluder": 0,
+"collider": null,
+"file": "Grass"
+},
+{
+"name": "Grass_Patch_B_Normal",
+"lod0": 800,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_GrassBlades"
+],
+"occluder": 0,
+"collider": null,
+"file": "Grass"
+},
+{
+"name": "Grass_Patch_C_Far",
+"lod0": 300,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_GrassBlades"
+],
+"occluder": 0,
+"collider": null,
+"file": "Grass"
+},
+{
+"name": "Grass_Patch_C_Mid",
+"lod0": 2600,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_GrassBlades"
+],
+"occluder": 0,
+"collider": null,
+"file": "Grass"
+},
+{
+"name": "Grass_Patch_C_Normal",
+"lod0": 800,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_GrassBlades"
+],
+"occluder": 0,
+"collider": null,
+"file": "Grass"
+},
+{
+"name": "Grass_Patch_D_Far",
+"lod0": 300,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_GrassBlades"
+],
+"occluder": 0,
+"collider": null,
+"file": "Grass"
+},
+{
+"name": "Grass_Patch_D_Mid",
+"lod0": 2600,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_GrassBlades"
+],
+"occluder": 0,
+"collider": null,
+"file": "Grass"
+},
+{
+"name": "Grass_Patch_D_Normal",
+"lod0": 800,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_GrassBlades"
+],
+"occluder": 0,
+"collider": null,
+"file": "Grass"
+},
+{
+"name": "Grass_PitchEdge_North",
+"lod0": 4954,
+"lod1": 2477,
+"lod1_from_m": 14,
+"materials": [
+"SG_GrassBlades"
+],
+"occluder": 0,
+"collider": null,
+"file": "Grass"
+},
+{
+"name": "Grass_PitchEdge_South",
+"lod0": 4779,
+"lod1": 2390,
+"lod1_from_m": 14,
+"materials": [
+"SG_GrassBlades"
+],
+"occluder": 0,
+"collider": null,
+"file": "Grass"
+},
+{
+"name": "Ground",
+"lod0": 174,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Ground"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Field"
+},
+{
+"name": "Ground_Outside",
+"lod0": 60,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim",
+"SG_Ground"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Field"
+},
+{
+"name": "Media_Base",
+"lod0": 770,
+"lod1": 638,
+"lod1_from_m": 95,
+"materials": [
+"SG_Trim",
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_MediaCentre"
+},
+{
+"name": "Media_Pod",
+"lod0": 1038,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_MediaCentre"
+},
+{
+"name": "Mound_Bay01_CrowdCards",
+"lod0": 2230,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Crowd"
+],
+"occluder": 0,
+"collider": null,
+"file": "Crowd"
+},
+{
+"name": "Mound_Bay01_Details",
+"lod0": 8,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Mound_Bay01_Roof",
+"lod0": 794,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Mound_Bay01_Seats",
+"lod0": 360,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Mound_Bay01_Structure",
+"lod0": 2052,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Mound_Bay02_CrowdCards",
+"lod0": 2292,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Crowd"
+],
+"occluder": 0,
+"collider": null,
+"file": "Crowd"
+},
+{
+"name": "Mound_Bay02_Details",
+"lod0": 8,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Mound_Bay02_Roof",
+"lod0": 756,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Mound_Bay02_Seats",
+"lod0": 480,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Mound_Bay02_Structure",
+"lod0": 1860,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Mound_Bay03_CrowdCards",
+"lod0": 1832,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Crowd"
+],
+"occluder": 0,
+"collider": null,
+"file": "Crowd"
+},
+{
+"name": "Mound_Bay03_Details",
+"lod0": 4,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Mound_Bay03_Roof",
+"lod0": 754,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Mound_Bay03_Seats",
+"lod0": 240,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Mound_Bay03_Structure",
+"lod0": 1522,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Mound_Bay04_CrowdCards",
+"lod0": 1778,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Crowd"
+],
+"occluder": 0,
+"collider": null,
+"file": "Crowd"
+},
+{
+"name": "Mound_Bay04_Details",
+"lod0": 4,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Mound_Bay04_Roof",
+"lod0": 794,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Mound_Bay04_Seats",
+"lod0": 240,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Mound_Bay04_Structure",
+"lod0": 1842,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Nursery_Sightscreen",
+"lod0": 272,
+"lod1": 210,
+"lod1_from_m": 95,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Field"
+},
+{
+"name": "Pavilion_Bay01_CrowdCards",
+"lod0": 52,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Crowd"
+],
+"occluder": 0,
+"collider": null,
+"file": "Crowd"
+},
+{
+"name": "Pavilion_Bay01_Roof",
+"lod0": 2,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Pavilion"
+},
+{
+"name": "Pavilion_Bay01_Structure",
+"lod0": 228,
+"lod1": 192,
+"lod1_from_m": 95,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Pavilion"
+},
+{
+"name": "Pavilion_Bay02_CrowdCards",
+"lod0": 842,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Crowd"
+],
+"occluder": 0,
+"collider": null,
+"file": "Crowd"
+},
+{
+"name": "Pavilion_Bay02_Details",
+"lod0": 14,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Pavilion"
+},
+{
+"name": "Pavilion_Bay02_Roof",
+"lod0": 14,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Pavilion"
+},
+{
+"name": "Pavilion_Bay02_Structure",
+"lod0": 1438,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Pavilion"
+},
+{
+"name": "Pavilion_Bay03_CrowdCards",
+"lod0": 1086,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Crowd"
+],
+"occluder": 0,
+"collider": null,
+"file": "Crowd"
+},
+{
+"name": "Pavilion_Bay03_Details",
+"lod0": 4,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Pavilion"
+},
+{
+"name": "Pavilion_Bay03_Roof",
+"lod0": 8,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Pavilion"
+},
+{
+"name": "Pavilion_Bay03_Structure",
+"lod0": 1072,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Pavilion"
+},
+{
+"name": "Pavilion_Bay04_CrowdCards",
+"lod0": 954,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Crowd"
+],
+"occluder": 0,
+"collider": null,
+"file": "Crowd"
+},
+{
+"name": "Pavilion_Bay04_Details",
+"lod0": 10,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Pavilion"
+},
+{
+"name": "Pavilion_Bay04_Roof",
+"lod0": 12,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Pavilion"
+},
+{
+"name": "Pavilion_Bay04_Structure",
+"lod0": 1331,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Pavilion"
+},
+{
+"name": "Pavilion_Bay05_CrowdCards",
+"lod0": 132,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Crowd"
+],
+"occluder": 0,
+"collider": null,
+"file": "Crowd"
+},
+{
+"name": "Pavilion_Bay05_Details",
+"lod0": 6,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Pavilion"
+},
+{
+"name": "Pavilion_Bay05_Roof",
+"lod0": 10,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Pavilion"
+},
+{
+"name": "Pavilion_Bay05_Structure",
+"lod0": 705,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Pavilion"
+},
+{
+"name": "Pitch",
+"lod0": 968,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Pitch"
+],
+"occluder": 0,
+"collider": null,
+"file": "Pitch"
+},
+{
+"name": "Pitch_Clods",
+"lod0": 2600,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Pitch"
+],
+"occluder": 0,
+"collider": null,
+"file": "Pitch"
+},
+{
+"name": "Screens",
+"lod0": 68,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim",
+"SG_Screen"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Field"
+},
+{
+"name": "Tavern_Bay01_CrowdCards",
+"lod0": 1500,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Crowd"
+],
+"occluder": 0,
+"collider": null,
+"file": "Crowd"
+},
+{
+"name": "Tavern_Bay01_Roof",
+"lod0": 4,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Tavern_Bay01_Seats",
+"lod0": 224,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Tavern_Bay01_Structure",
+"lod0": 1416,
+"lod1": 1192,
+"lod1_from_m": 95,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Tavern_Bay02_CrowdCards",
+"lod0": 1522,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Crowd"
+],
+"occluder": 0,
+"collider": null,
+"file": "Crowd"
+},
+{
+"name": "Tavern_Bay02_Roof",
+"lod0": 4,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Tavern_Bay02_Seats",
+"lod0": 224,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Tavern_Bay02_Structure",
+"lod0": 1392,
+"lod1": 1168,
+"lod1_from_m": 95,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Tavern_Bay03_CrowdCards",
+"lod0": 1908,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Crowd"
+],
+"occluder": 0,
+"collider": null,
+"file": "Crowd"
+},
+{
+"name": "Tavern_Bay03_Roof",
+"lod0": 8,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Tavern_Bay03_Seats",
+"lod0": 336,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Tavern_Bay03_Structure",
+"lod0": 1788,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Tavern_Bay04_CrowdCards",
+"lod0": 2144,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Crowd"
+],
+"occluder": 0,
+"collider": null,
+"file": "Crowd"
+},
+{
+"name": "Tavern_Bay04_Roof",
+"lod0": 14,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Tavern_Bay04_Seats",
+"lod0": 448,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Tavern_Bay04_Structure",
+"lod0": 1614,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Town_Far_00",
+"lod0": 712,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim",
+"SG_Ground"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Town_Far_01",
+"lod0": 1109,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim",
+"SG_Ground"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Town_Far_02",
+"lod0": 1021,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim",
+"SG_Ground"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Town_Far_03",
+"lod0": 450,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim",
+"SG_Ground"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Town_Far_04",
+"lod0": 427,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim",
+"SG_Ground"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Town_Far_05",
+"lod0": 484,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim",
+"SG_Ground"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Town_Far_06",
+"lod0": 661,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim",
+"SG_Ground"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Town_Far_07",
+"lod0": 788,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim",
+"SG_Ground"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Town_Near_00",
+"lod0": 540,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim",
+"SG_Ground"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Town_Near_01",
+"lod0": 245,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim",
+"SG_Ground"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Town_Near_02",
+"lod0": 186,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim",
+"SG_Ground"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Town_Near_03",
+"lod0": 164,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim",
+"SG_Ground"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Town_Near_04",
+"lod0": 207,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim",
+"SG_Ground"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Town_Near_05",
+"lod0": 126,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim",
+"SG_Ground"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Town_Near_06",
+"lod0": 392,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim",
+"SG_Ground"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Town_Near_07",
+"lod0": 350,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim",
+"SG_Ground"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Trees_Far_00",
+"lod0": 746,
+"lod1": 544,
+"lod1_from_m": 120,
+"materials": [
+"SG_Trim",
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Trees_Far_01",
+"lod0": 1278,
+"lod1": 892,
+"lod1_from_m": 120,
+"materials": [
+"SG_Trim",
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Trees_Far_02",
+"lod0": 950,
+"lod1": 644,
+"lod1_from_m": 120,
+"materials": [
+"SG_Trim",
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Trees_Far_03",
+"lod0": 828,
+"lod1": 566,
+"lod1_from_m": 120,
+"materials": [
+"SG_Trim",
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Trees_Far_04",
+"lod0": 728,
+"lod1": 488,
+"lod1_from_m": 120,
+"materials": [
+"SG_Trim",
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Trees_Far_05",
+"lod0": 800,
+"lod1": 548,
+"lod1_from_m": 120,
+"materials": [
+"SG_Trim",
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Trees_Far_06",
+"lod0": 870,
+"lod1": 602,
+"lod1_from_m": 120,
+"materials": [
+"SG_Trim",
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Trees_Far_07",
+"lod0": 540,
+"lod1": 380,
+"lod1_from_m": 120,
+"materials": [
+"SG_Trim",
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Trees_Far_08",
+"lod0": 1974,
+"lod1": 1360,
+"lod1_from_m": 120,
+"materials": [
+"SG_Trim",
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Trees_Far_09",
+"lod0": 2776,
+"lod1": 1888,
+"lod1_from_m": 120,
+"materials": [
+"SG_Trim",
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Trees_Far_10",
+"lod0": 1294,
+"lod1": 852,
+"lod1_from_m": 120,
+"materials": [
+"SG_Trim",
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Trees_Far_11",
+"lod0": 1430,
+"lod1": 922,
+"lod1_from_m": 120,
+"materials": [
+"SG_Trim",
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Trees_Near_00",
+"lod0": 576,
+"lod1": 380,
+"lod1_from_m": 120,
+"materials": [
+"SG_Trim",
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Trees_Near_01",
+"lod0": 630,
+"lod1": 372,
+"lod1_from_m": 120,
+"materials": [
+"SG_Trim",
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Trees_Near_02",
+"lod0": 970,
+"lod1": 614,
+"lod1_from_m": 120,
+"materials": [
+"SG_Trim",
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Trees_Near_03",
+"lod0": 370,
+"lod1": 224,
+"lod1_from_m": 120,
+"materials": [
+"SG_Trim",
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Trees_Near_04",
+"lod0": 358,
+"lod1": 228,
+"lod1_from_m": 120,
+"materials": [
+"SG_Trim",
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Trees_Near_05",
+"lod0": 552,
+"lod1": 326,
+"lod1_from_m": 120,
+"materials": [
+"SG_Trim",
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Trees_Near_06",
+"lod0": 426,
+"lod1": 260,
+"lod1_from_m": 120,
+"materials": [
+"SG_Trim",
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Trees_Near_07",
+"lod0": 696,
+"lod1": 424,
+"lod1_from_m": 120,
+"materials": [
+"SG_Trim",
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Trees_Near_08",
+"lod0": 410,
+"lod1": 248,
+"lod1_from_m": 120,
+"materials": [
+"SG_Trim",
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Trees_Near_10",
+"lod0": 686,
+"lod1": 434,
+"lod1_from_m": 120,
+"materials": [
+"SG_Trim",
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Trees_Near_11",
+"lod0": 764,
+"lod1": 444,
+"lod1_from_m": 120,
+"materials": [
+"SG_Trim",
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Surroundings"
+},
+{
+"name": "Warner_Bay01_CrowdCards",
+"lod0": 1514,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Crowd"
+],
+"occluder": 0,
+"collider": null,
+"file": "Crowd"
+},
+{
+"name": "Warner_Bay01_Details",
+"lod0": 6,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Warner_Bay01_Roof",
+"lod0": 186,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Warner_Bay01_Seats",
+"lod0": 240,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Warner_Bay01_Structure",
+"lod0": 1408,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Warner_Bay02_CrowdCards",
+"lod0": 1826,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Crowd"
+],
+"occluder": 0,
+"collider": null,
+"file": "Crowd"
+},
+{
+"name": "Warner_Bay02_Details",
+"lod0": 12,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Warner_Bay02_Roof",
+"lod0": 166,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Warner_Bay02_Seats",
+"lod0": 480,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Warner_Bay02_Structure",
+"lod0": 2062,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Warner_Bay03_CrowdCards",
+"lod0": 1706,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Crowd"
+],
+"occluder": 0,
+"collider": null,
+"file": "Crowd"
+},
+{
+"name": "Warner_Bay03_Details",
+"lod0": 12,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Cutout"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Warner_Bay03_Roof",
+"lod0": 184,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Warner_Bay03_Seats",
+"lod0": 360,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 0,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Warner_Bay03_Structure",
+"lod0": 1774,
+"lod1": null,
+"lod1_from_m": null,
+"materials": [
+"SG_Trim"
+],
+"occluder": 1,
+"collider": null,
+"file": "Stadium_Stands"
+},
+{
+"name": "Wicket_North_Bail_L",
+"lod0": 296,
+"lod1": 112,
+"lod1_from_m": 12,
+"materials": [
+"SG_Wicket"
+],
+"occluder": 0,
+"collider": "box",
+"file": "Wickets"
+},
+{
+"name": "Wicket_North_Bail_R",
+"lod0": 296,
+"lod1": 112,
+"lod1_from_m": 12,
+"materials": [
+"SG_Wicket"
+],
+"occluder": 0,
+"collider": "box",
+"file": "Wickets"
+},
+{
+"name": "Wicket_North_Stump_L",
+"lod0": 366,
+"lod1": 138,
+"lod1_from_m": 12,
+"materials": [
+"SG_Wicket"
+],
+"occluder": 0,
+"collider": "capsule",
+"file": "Wickets"
+},
+{
+"name": "Wicket_North_Stump_M",
+"lod0": 382,
+"lod1": 144,
+"lod1_from_m": 12,
+"materials": [
+"SG_Wicket"
+],
+"occluder": 0,
+"collider": "capsule",
+"file": "Wickets"
+},
+{
+"name": "Wicket_North_Stump_R",
+"lod0": 366,
+"lod1": 138,
+"lod1_from_m": 12,
+"materials": [
+"SG_Wicket"
+],
+"occluder": 0,
+"collider": "capsule",
+"file": "Wickets"
+},
+{
+"name": "Wicket_South_Bail_L",
+"lod0": 296,
+"lod1": 112,
+"lod1_from_m": 12,
+"materials": [
+"SG_Wicket"
+],
+"occluder": 0,
+"collider": "box",
+"file": "Wickets"
+},
+{
+"name": "Wicket_South_Bail_R",
+"lod0": 296,
+"lod1": 112,
+"lod1_from_m": 12,
+"materials": [
+"SG_Wicket"
+],
+"occluder": 0,
+"collider": "box",
+"file": "Wickets"
+},
+{
+"name": "Wicket_South_Stump_L",
+"lod0": 366,
+"lod1": 138,
+"lod1_from_m": 12,
+"materials": [
+"SG_Wicket"
+],
+"occluder": 0,
+"collider": "capsule",
+"file": "Wickets"
+},
+{
+"name": "Wicket_South_Stump_M",
+"lod0": 382,
+"lod1": 144,
+"lod1_from_m": 12,
+"materials": [
+"SG_Wicket"
+],
+"occluder": 0,
+"collider": "capsule",
+"file": "Wickets"
+},
+{
+"name": "Wicket_South_Stump_R",
+"lod0": 366,
+"lod1": 138,
+"lod1_from_m": 12,
+"materials": [
+"SG_Wicket"
+],
+"occluder": 0,
+"collider": "capsule",
+"file": "Wickets"
+}
+]
