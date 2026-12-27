@@ -92,6 +92,8 @@ namespace CricketBowlingAnimations
 
             // Reset the bowler to origin.
             transform.position = originalPosition;
+            var polish = GetComponentInParent<CricketGame.Gameplay.BowlerAnimationPolish>();
+            if (polish != null) polish.ToMark(); // a bowler with his own action has his own run-up length
 
             // set the trigger.
             animator.SetTrigger(animatorBowlingTriggerName);
