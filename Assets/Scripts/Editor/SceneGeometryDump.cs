@@ -12,7 +12,7 @@ namespace CricketGame.EditorTools
 		public static void Dump()
 		{
 			var sb = new StringBuilder();
-			foreach (var t in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+			foreach (var t in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include))
 			{
 				string n = t.name.ToLowerInvariant();
 				bool key = t.parent == null || n.Contains("pitch") || n.Contains("wicket") || n.Contains("ground") || n.Contains("spawn")
@@ -23,7 +23,7 @@ namespace CricketGame.EditorTools
 				string b = r != null ? $" bounds c={r.bounds.center:F2} size={r.bounds.size:F2}" : "";
 				sb.AppendLine($"{Path(t)} | pos={t.position:F2} rot={t.eulerAngles:F0} lossy={t.lossyScale:F3}{b}");
 			}
-			var anims = Object.FindObjectsByType<Animator>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+			var anims = Object.FindObjectsByType<Animator>(FindObjectsInactive.Include);
 			foreach (var a in anims)
 			{
 				var rs = a.GetComponentsInChildren<Renderer>(true);

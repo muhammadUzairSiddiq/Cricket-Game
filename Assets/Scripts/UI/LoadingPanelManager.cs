@@ -25,7 +25,7 @@ namespace CricketGame.UI
                 if (_instance == null)
                 {
                     // Try to find existing instance in scene
-                    _instance = FindFirstObjectByType<LoadingPanelManager>();
+                    _instance = FindAnyObjectByType<LoadingPanelManager>();
                     
                     if (_instance == null)
                     {

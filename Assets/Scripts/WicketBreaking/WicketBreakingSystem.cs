@@ -28,6 +28,8 @@ namespace CricketGame
         [Header("Physics Settings")]
         [SerializeField] private float bailLifetime = 3f; // How long bails stay in scene
         [SerializeField] private float stumpLifetime = 5f; // How long stumps stay in scene
+        /// <summary>Seconds before broken stumps stand up again.</summary>
+        public float StumpLifetime { get => stumpLifetime; set => stumpLifetime = value; }
         [SerializeField] private bool enableGravity = true; // Enable gravity on broken pieces
         
         [Header("Effects")]

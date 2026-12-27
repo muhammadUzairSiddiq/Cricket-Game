@@ -25,6 +25,9 @@ namespace CricketGame.GameplayStates
 		private float elapsedInState;
 		private bool hasTransitioned;
 
+		/// <summary>When set, MatchManager decides when the ball is over; the timers below are ignored.</summary>
+		public static System.Func<bool> ExternalFinish;
+
 		public string StateName => "Bowling";
 
 		public void OnEnter()
@@ -64,6 +67,17 @@ namespace CricketGame.GameplayStates
 
 		public void OnUpdate()
 		{
+			if (ExternalFinish != null)
+			{
+				if (!hasTransitioned && ExternalFinish())
+				{
+					if (bowlingController != null) bowlingController.ResetBowlerToSpawn();
+					if (bowlerFollowCamera != null) bowlerFollowCamera.ResetToHome();
+					ForceTransitionToPitchCam();
+				}
+				return;
+			}
+
 			elapsedInState += Time.deltaTime;
 			if (!hasTransitioned && elapsedInState >= fallbackTransitionDelay)
 			{
@@ -112,6 +126,7 @@ namespace CricketGame.GameplayStates
 
 		private void HandleBowlerStopFollow()
 		{
+			if (ExternalFinish != null) return;
 			// CRITICAL: Prevent multiple coroutines from starting
 			if (_postStopCoroutine == null && stateMachine != null && !stateMachine.IsTransitioning())
 			{

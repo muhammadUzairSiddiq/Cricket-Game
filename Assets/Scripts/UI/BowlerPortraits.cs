@@ -83,6 +83,19 @@ namespace CricketGame.UI
 					}
 				}
 
+				if (head == null)
+				{
+					var legacy = model.GetComponentInChildren<Animation>(true);
+					var stance = legacy != null ? legacy.GetClip("Idle_Stance") : null;
+					if (stance != null) stance.SampleAnimation(legacy.gameObject, 0f);
+					foreach (var t in model.GetComponentsInChildren<Transform>(true))
+					{
+						if (t.name == "Head") head = t;
+						else if (t.name == "Neck") neck = t;
+						else if (t.name == "Spine2") chest = t;
+					}
+				}
+
 				Vector3 headPos;
 				float height;
 				if (head != null)

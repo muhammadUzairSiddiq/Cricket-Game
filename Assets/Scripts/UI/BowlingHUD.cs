@@ -154,7 +154,7 @@ namespace CricketGame.UI
 
 		private static void EnsureEventSystem()
 		{
-			if (EventSystem.current != null || FindFirstObjectByType<EventSystem>() != null) return;
+			if (EventSystem.current != null || FindAnyObjectByType<EventSystem>() != null) return;
 			var es = new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
 			DontDestroyOnLoad(es);
 		}

@@ -75,6 +75,9 @@ namespace CricketGame.Gameplay
 		/// <summary>Set by the HUD while a modal (bowler menu, pause) is open.</summary>
 		public bool InputBlocked { get; set; }
 
+		/// <summary>MatchManager runs the game: no aiming countdown and no keyboard shortcuts.</summary>
+		public bool ExternalFlow { get; set; }
+
 		private float speedSum;
 		private bool bowlRequested;
 		private DeliveryRecord pending;
@@ -97,7 +100,7 @@ namespace CricketGame.Gameplay
 			// Even frame pacing: an uncapped, un-synced frame rate presents frames at uneven intervals on a
 			// 60/120/144 Hz screen, which reads as stutter in animation and camera motion.
 			QualitySettings.vSyncCount = 1;
-			Application.targetFrameRate = -1;
+			Application.targetFrameRate = Application.isMobilePlatform ? 60 : -1; // phones default to 30
 			ResolveReferences();
 		}
 
@@ -125,10 +128,10 @@ namespace CricketGame.Gameplay
 
 		private void ResolveReferences()
 		{
-			if (Controller == null) Controller = FindFirstObjectByType<BowlingController>();
-			if (StateMachine == null) StateMachine = FindFirstObjectByType<GameStateMachine>();
-			if (PitchState == null) PitchState = FindFirstObjectByType<PitchCamState>(FindObjectsInactive.Include);
-			if (FollowCamera == null) FollowCamera = FindFirstObjectByType<BowlerFollowCamera>(FindObjectsInactive.Include);
+			if (Controller == null) Controller = FindAnyObjectByType<BowlingController>();
+			if (StateMachine == null) StateMachine = FindAnyObjectByType<GameStateMachine>();
+			if (PitchState == null) PitchState = FindAnyObjectByType<PitchCamState>(FindObjectsInactive.Include);
+			if (FollowCamera == null) FollowCamera = FindAnyObjectByType<BowlerFollowCamera>(FindObjectsInactive.Include);
 			if (Pitch == null || !Pitch.IsValid)
 			{
 				Pitch = PitchGeometry.Resolve(Controller);
@@ -148,10 +151,10 @@ namespace CricketGame.Gameplay
 
 			if (PitchState != null)
 			{
-				PitchState.PauseTimer = InputBlocked || Time.timeScale == 0f;
+				PitchState.PauseTimer = ExternalFlow || InputBlocked || Time.timeScale == 0f;
 			}
 
-			if (!InputBlocked && Time.timeScale > 0f)
+			if (!InputBlocked && !ExternalFlow && Time.timeScale > 0f)
 			{
 				HandleKeys();
 			}
@@ -277,10 +280,13 @@ namespace CricketGame.Gameplay
 			AfterBowlerMoved();
 		}
 
+		private string bodyShown = "";
+
 		public bool ChangeBowler(int index)
 		{
 			if (!CanChangeSetup) return false;
-			if (index == Controller.GetSelectedBowlerIndex() && CurrentBowler != null) return true;
+			if (index == Controller.GetSelectedBowlerIndex() && CurrentBowler != null && bodyShown == PlayerBody.Current) return true;
+			bodyShown = PlayerBody.Current;
 			bool ok = Controller.ChangeBowler(index);
 			AfterBowlerMoved();
 			return ok;

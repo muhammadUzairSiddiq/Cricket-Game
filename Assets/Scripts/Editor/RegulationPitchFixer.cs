@@ -192,14 +192,14 @@ namespace CricketGame.EditorTools
 
 		private static Transform Find(string name)
 		{
-			foreach (var t in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+			foreach (var t in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include))
 				if (t.name == name) return t;
 			return null;
 		}
 
 		private static Transform FindPath(string path)
 		{
-			foreach (var t in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+			foreach (var t in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include))
 				if (PathOf(t) == path) return t;
 			return null;
 		}

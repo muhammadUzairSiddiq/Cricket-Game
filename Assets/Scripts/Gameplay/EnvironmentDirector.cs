@@ -78,11 +78,12 @@ namespace CricketGame.Gameplay
 			sun = RenderSettings.sun;
 			if (sun == null)
 			{
-				foreach (var l in FindObjectsByType<Light>(FindObjectsSortMode.None))
+				foreach (var l in FindObjectsByType<Light>())
 					if (l.type == LightType.Directional) { sun = l; break; }
 			}
 
 			BuildVolume();
+			if (StadiumDirector.Instance != null) { HideOldGround(); return; }
 			BuildPitch();
 			BuildOutfield();
 		}
@@ -105,6 +106,7 @@ namespace CricketGame.Gameplay
 			bloom.intensity.Override(0.35f);
 			bloom.scatter.Override(0.62f);
 			bloom.highQualityFiltering.Override(true);
+			bloom.clamp.Override(10f); // one runaway pixel must never white out the whole screen
 
 			colorAdj = profile.Add<ColorAdjustments>(true);
 			colorAdj.contrast.Override(14f);
@@ -119,6 +121,16 @@ namespace CricketGame.Gameplay
 			vignette.smoothness.Override(0.45f);
 
 			volume.sharedProfile = profile;
+		}
+
+		/// <summary>The new stadium brings its own pitch and grass; the old ones stay only as colliders.</summary>
+		private static void HideOldGround()
+		{
+			foreach (string n in new[] { "Pitch", "Ground" })
+			{
+				GameObject go = GameObject.Find("MODELS/" + n);
+				if (go != null && go.TryGetComponent<Renderer>(out var r)) r.enabled = false;
+			}
 		}
 
 		private void BuildPitch()
@@ -213,6 +225,7 @@ namespace CricketGame.Gameplay
 
 		private void ApplyPitch()
 		{
+			if (StadiumDirector.Instance != null) { StadiumDirector.Instance.ApplyPitch(MatchConditions.Pitch); return; }
 			if (pitchRenderer == null) return;
 			var mat = Resources.Load<Material>(Res + "Pitch_" + MatchConditions.Pitch);
 			if (mat != null) pitchRenderer.sharedMaterial = mat;
@@ -233,7 +246,7 @@ namespace CricketGame.Gameplay
 					return new WeatherLook { Sky = "Sky_Sunny", Elevation = 50f, SunIntensity = 2.35f, ShadowStrength = 0.88f,
 						SunColor = new Color(1f, 0.96f, 0.89f), AmbSky = new Color(0.50f, 0.64f, 0.88f), AmbEquator = new Color(0.52f, 0.58f, 0.60f),
 						AmbGround = new Color(0.26f, 0.30f, 0.20f), Fog = 0.0011f, FogColor = new Color(0.70f, 0.80f, 0.92f),
-						Exposure = 0.05f, Temperature = 4f, Tint = 0f, Saturation = 12f, Contrast = 16f };
+						Exposure = 0.22f, Temperature = 4f, Tint = 0f, Saturation = 12f, Contrast = 6f };
 				case WeatherType.Overcast:
 					return new WeatherLook { Sky = "Sky_Overcast", Elevation = 55f, SunIntensity = 0.95f, ShadowStrength = 0.32f,
 						SunColor = new Color(0.88f, 0.91f, 0.97f), AmbSky = new Color(0.78f, 0.80f, 0.84f), AmbEquator = new Color(0.62f, 0.64f, 0.66f),
@@ -243,7 +256,7 @@ namespace CricketGame.Gameplay
 					return new WeatherLook { Sky = "Sky_SunnyCloudy", Elevation = 42f, SunIntensity = 2.1f, ShadowStrength = 0.82f,
 						SunColor = new Color(1f, 0.95f, 0.87f), AmbSky = new Color(0.52f, 0.64f, 0.84f), AmbEquator = new Color(0.55f, 0.60f, 0.62f),
 						AmbGround = new Color(0.27f, 0.30f, 0.21f), Fog = 0.0015f, FogColor = new Color(0.72f, 0.82f, 0.92f),
-						Exposure = 0.12f, Temperature = 2f, Tint = 0f, Saturation = 10f, Contrast = 14f };
+						Exposure = 0.26f, Temperature = 2f, Tint = 0f, Saturation = 10f, Contrast = 6f };
 			}
 		}
 
@@ -270,6 +283,20 @@ namespace CricketGame.Gameplay
 
 		private void ApplyWeather()
 		{
+			if (StadiumDirector.Instance != null)
+			{
+				float exposure = StadiumDirector.Instance.ApplyLight(sun, MatchConditions.Weather);
+				tonemap.mode.Override(TonemappingMode.Neutral);
+				colorAdj.postExposure.Override(exposure);
+				// afternoon light: strong shadows, warm but not loud colours
+				bool day = !StadiumDirector.Instance.IsNight;
+				colorAdj.saturation.Override(day ? -7f : 2f);
+				colorAdj.contrast.Override(day ? 15f : 7f);
+				whiteBalance.temperature.Override(day ? 5f : 0f);
+				whiteBalance.tint.Override(0f);
+				bloom.intensity.Override(StadiumDirector.Instance.IsNight ? 0.45f : 0.2f);
+				return;
+			}
 			WeatherLook L = Look(MatchConditions.Weather);
 			float hdriElev = HdriSunElevation(L.Sky.Substring(4));
 			if (hdriElev > 0f) L.Elevation = hdriElev; // match the sun disc in the photographed sky

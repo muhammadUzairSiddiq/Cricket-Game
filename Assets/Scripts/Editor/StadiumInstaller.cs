@@ -448,7 +448,7 @@ namespace CricketGame.EditorTools
 		private static Material Emissive(Material m, Texture2D tex, float strength)
 		{
 			m.EnableKeyword("_EMISSION");
-			m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+			m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeIndirectEmission;
 			m.SetColor("_EmissionColor", Color.white * strength);
 			if (tex != null)
 			{
@@ -492,7 +492,7 @@ namespace CricketGame.EditorTools
 			var model = AssetDatabase.LoadAssetAtPath<GameObject>(ModelPath);
 			if (model == null) return;
 
-			var controller = Object.FindFirstObjectByType<BowlingController>();
+			var controller = Object.FindAnyObjectByType<BowlingController>();
 			var pitch = CricketGame.Gameplay.PitchGeometry.Resolve(controller);
 			if (!pitch.IsValid)
 			{

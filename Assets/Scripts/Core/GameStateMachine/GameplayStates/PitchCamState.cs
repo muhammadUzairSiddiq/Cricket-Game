@@ -23,6 +23,7 @@ namespace CricketGame.GameplayStates
 
 		private GameStateMachine stateMachine;
 		private float elapsedTime;
+		private float timeInState; // keeps counting while the countdown is paused
 		private bool isSpeedSelected = false;
 		private bool isTargetDragged = false;
 		
@@ -44,6 +45,7 @@ namespace CricketGame.GameplayStates
 		{
 			stateMachine = GetComponent<GameStateMachine>();
 			elapsedTime = 0f;
+			timeInState = 0f;
 			isSpeedSelected = false;
 			isTargetDragged = false;
 			_hasTransitionedFromSpeed = false; // Reset transition flag
@@ -148,6 +150,7 @@ namespace CricketGame.GameplayStates
 
 		public void OnUpdate()
 		{
+			timeInState += Time.deltaTime;
 			if (!PauseTimer)
 			{
 				elapsedTime += Time.deltaTime;
@@ -161,7 +164,7 @@ namespace CricketGame.GameplayStates
 
 			// CRITICAL: Only check speed selection after a small delay to prevent immediate transition
 			// This gives ResetSpeedSelection() time to complete
-			if (elapsedTime > 0.1f)
+			if (timeInState > 0.1f)
 			{
 				// Check if speed is selected
 				if (speedController != null && speedController.IsSpeedSelected)
@@ -312,7 +315,7 @@ namespace CricketGame.GameplayStates
 					else
 					{
 						// Scale is already hidden - try to get from PlayerAnimationController
-						PlayerAnimationController animController = FindFirstObjectByType<PlayerAnimationController>();
+						PlayerAnimationController animController = FindAnyObjectByType<PlayerAnimationController>();
 						if (animController != null)
 						{
 							// Get original scale from PlayerAnimationController

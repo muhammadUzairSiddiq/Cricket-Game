@@ -15,7 +15,8 @@ namespace CricketGame.Gameplay
 	{
 		Sunny,          // clear blue sky, hard light
 		SunnyCloudy,    // broken cumulus with sunshine (default)
-		Overcast        // heavy grey cloud: soft light, the ball swings
+		Overcast,       // heavy grey cloud: soft light, the ball swings
+		Night           // floodlights: the new ball swings a little more
 	}
 
 	/// <summary>
@@ -48,7 +49,7 @@ namespace CricketGame.Gameplay
 		public static void Load()
 		{
 			Pitch = (PitchType)Mathf.Clamp(PlayerPrefs.GetInt("cg_pitch", 0), 0, 3);
-			Weather = (WeatherType)Mathf.Clamp(PlayerPrefs.GetInt("cg_weather", 1), 0, 2);
+			Weather = (WeatherType)Mathf.Clamp(PlayerPrefs.GetInt("cg_weather", 1), 0, 3);
 		}
 
 		public static string PitchName(PitchType p)
@@ -68,6 +69,7 @@ namespace CricketGame.Gameplay
 			{
 				case WeatherType.Sunny: return "SUNNY";
 				case WeatherType.Overcast: return "OVERCAST";
+				case WeatherType.Night: return "NIGHT";
 				default: return "SUN & CLOUD";
 			}
 		}
@@ -77,10 +79,8 @@ namespace CricketGame.Gameplay
 		{
 			public float PaceRestitution;   // vertical rebound for seamers (fraction of incoming vertical speed)
 			public float SpinRestitution;   // vertical rebound for spinners
-			public float PaceKeep;          // horizontal speed kept by a seamer at the bounce (skid)
-			public float SpinKeep;          // horizontal speed kept by a spinner (grip)
-			public float SeamDegrees;       // max deviation off the seam (degrees)
-			public float TurnDegrees;       // typical spin turn (degrees)
+			public float Grip;              // friction between ball and pitch: turn, and pace lost at the bounce
+			public float SeamDegrees;       // usual deviation when it lands on the seam (degrees)
 			public float BounceVariation;   // random +/- variation of the rebound (uneven bounce)
 			public float CrackChance;       // chance a ball hits a crack: big turn or keeps low / kicks
 		}
@@ -90,17 +90,17 @@ namespace CricketGame.Gameplay
 			switch (Pitch)
 			{
 				case PitchType.Green:
-					return new Surface { PaceRestitution = 0.95f, SpinRestitution = 0.78f, PaceKeep = 0.90f, SpinKeep = 0.82f,
-						SeamDegrees = 2.6f, TurnDegrees = 2.8f, BounceVariation = 0.06f, CrackChance = 0f };
+					return new Surface { PaceRestitution = 0.66f, SpinRestitution = 0.62f, Grip = 0.36f,
+						SeamDegrees = 2.6f, BounceVariation = 0.06f, CrackChance = 0f };
 				case PitchType.Dusty:
-					return new Surface { PaceRestitution = 0.74f, SpinRestitution = 0.80f, PaceKeep = 0.84f, SpinKeep = 0.74f,
-						SeamDegrees = 0.9f, TurnDegrees = 7.5f, BounceVariation = 0.12f, CrackChance = 0.18f };
+					return new Surface { PaceRestitution = 0.51f, SpinRestitution = 0.60f, Grip = 0.58f,
+						SeamDegrees = 0.9f, BounceVariation = 0.12f, CrackChance = 0.10f };
 				case PitchType.Flat:
-					return new Surface { PaceRestitution = 0.84f, SpinRestitution = 0.74f, PaceKeep = 0.89f, SpinKeep = 0.80f,
-						SeamDegrees = 0.5f, TurnDegrees = 3.0f, BounceVariation = 0.02f, CrackChance = 0f };
+					return new Surface { PaceRestitution = 0.58f, SpinRestitution = 0.58f, Grip = 0.36f,
+						SeamDegrees = 0.5f, BounceVariation = 0.02f, CrackChance = 0f };
 				default:
-					return new Surface { PaceRestitution = 0.86f, SpinRestitution = 0.76f, PaceKeep = 0.88f, SpinKeep = 0.78f,
-						SeamDegrees = 1.4f, TurnDegrees = 4.8f, BounceVariation = 0.05f, CrackChance = 0.04f };
+					return new Surface { PaceRestitution = 0.60f, SpinRestitution = 0.60f, Grip = 0.42f,
+						SeamDegrees = 1.4f, BounceVariation = 0.05f, CrackChance = 0.04f };
 			}
 		}
 
@@ -112,6 +112,7 @@ namespace CricketGame.Gameplay
 				switch (Weather)
 				{
 					case WeatherType.Overcast: return 1.35f;
+					case WeatherType.Night: return 1.15f;
 					case WeatherType.Sunny: return 0.85f;
 					default: return 1.0f;
 				}

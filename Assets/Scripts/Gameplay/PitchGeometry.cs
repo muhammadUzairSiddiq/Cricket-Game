@@ -52,7 +52,7 @@ namespace CricketGame.Gameplay
 			}
 			else
 			{
-				var wickets = Object.FindObjectsByType<WicketBreakingSystem>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+				var wickets = Object.FindObjectsByType<WicketBreakingSystem>(FindObjectsInactive.Include);
 				float best = -1f;
 				foreach (var w in wickets)
 				{
